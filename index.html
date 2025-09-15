@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WordCode</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .game-section {
+            flex: 1;
+            padding: 40px;
+            min-height: 600px;
+        }
+
+        .instructions-section {
+            background: #f8f9fa;
+            padding: 40px;
+            border-left: 1px solid #e0e0e0;
+            max-width: 400px;
+        }
+
+        .header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 2em;
+        }
+
+        h2 {
+            color: #555;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .reset-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .reset-btn:hover {
+            background: #c82333;
+        }
+
+        .feedback-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .feedback-btn:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+
+        .feedback-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1001;
+        }
+
+        .feedback-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .feedback-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .feedback-form textarea {
+            min-height: 120px;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            resize: vertical;
+        }
+
+        .feedback-form select,
+        .feedback-form input {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        .rating-stars {
+            display: flex;
+            gap: 5px;
+            justify-content: center;
+            margin: 10px 0;
+        }
+
+        .star {
+            font-size: 30px;
+            color: #ddd;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .star:hover,
+        .star.active {
+            color: #ffc107;
+        }
+
+        .game-mode-selector {
+            margin-bottom: 30px;
+        }
+
+        .mode-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .mode-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .mode-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .mode-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .computer-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: #764ba2;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+
+        .computer-btn:hover {
+            background: #5a3d7a;
+        }
+
+        .word-setter {
+            background: #f0f4ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .word-input {
+            width: 100%;
+            padding: 12px;
+            font-size: 18px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .word-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #5a67d8;
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            margin-left: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: #545b62;
+        }
+
+        .game-area {
+            margin-top: 20px;
+        }
+
+        .guess-input-area {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .guess-input {
+            flex: 1;
+            padding: 12px;
+            font-size: 18px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .guess-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .guess-history {
+            margin-top: 20px;
+        }
+
+        .guess-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .guess-word {
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #333;
+        }
+
+        .feedback {
+            padding: 6px 12px;
+            background: #e3f2fd;
+            border-radius: 6px;
+            color: #1976d2;
+            font-weight: 500;
+        }
+
+        .success-message {
+            background: #4caf50;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.2em;
+        }
+
+        .error-message {
+            color: #f44336;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .status-message {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .computer-status {
+            background: #d1ecf1;
+            border: 1px solid #0c5460;
+            color: #0c5460;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .instructions {
+            line-height: 1.6;
+            color: #666;
+        }
+
+        .instructions h3 {
+            color: #333;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .instructions ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .instructions li {
+            margin-bottom: 8px;
+        }
+
+        .example-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .example-table th,
+        .example-table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .example-table th {
+            background: #f0f4ff;
+            font-weight: 600;
+        }
+
+        .example-table td:first-child {
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .turn-indicator {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .feedback-summary {
+            background: #e8f5e9;
+            border: 1px solid #4caf50;
+            color: #2e7d32;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .instructions-section {
+                max-width: 100%;
+                border-left: none;
+                border-top: 1px solid #e0e0e0;
+            }
+            
+            .game-section {
+                padding: 20px;
+            }
+            
+            .instructions-section {
+                padding: 20px;
+            }
+
+            .feedback-content {
+                margin: 20px;
+                width: calc(100% - 40px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="game-section">
+            <div class="header-row">
+                 <img src="logo.png" alt="WordCode Logo" style="height:100px; margin-right:15px;">
+                <h1>🎯 WordCode</h1>
+                <button class="reset-btn" onclick="resetGame()">Reset Game</button>
+            </div>
+            
+            <div class="game-mode-selector">
+                <label>Select Player Role:</label>
+                <div class="mode-buttons">
+                    <button class="mode-btn" onclick="selectMode('setter', this)">Word Setter</button>
+                    <button class="mode-btn" onclick="selectMode('guesser', this)">Guesser</button>
+                </div>
+                <button class="computer-btn" onclick="playWithComputer()">🤖 Play vs Computer</button>
+            </div>
+
+            <div id="setterView" class="hidden">
+                <div class="turn-indicator">You are the Word Setter</div>
+                
+                <div class="word-setter" id="wordSetterSection">
+                    <h3>Set Your Secret Word</h3>
+                    <p>Enter a 4-letter word for the other player to guess:</p>
+                    <input type="text" id="secretWord" class="word-input" maxlength="4" placeholder="TYPE">
+                    <button class="btn" onclick="setWord()">Set Word</button>
+                    <div id="setterError" class="error-message"></div>
+                </div>
+
+                <div id="waitingForGuesses" class="hidden">
+                    <div class="status-message">
+                        Word set successfully! Now the guesser will try to figure it out.
+                        <br><br>
+                        <strong>Your word: <span id="displaySecretWord"></span></strong>
+                        <br><br>
+                        <button class="btn" onclick="resetGame()">Start New Game</button>
+                    </div>
+                    
+                    <div class="game-area">
+                        <h3>Provide Feedback for Guesses</h3>
+                        <p style="color: #666; margin-bottom: 15px;">When the guesser makes a guess, tell them the feedback using the notation below:</p>
+                        <div id="setterGuessHistory" class="guess-history"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="guesserView" class="hidden">
+                <div class="turn-indicator">You are the Guesser</div>
+                
+                <div id="computerModeMessage" class="computer-status hidden">
+                    🤖 The computer has selected a word. Start guessing!
+                </div>
+
+                <div id="waitingForWord" class="hidden">
+                    <div class="status-message">
+                        Waiting for the word setter to choose a word...
+                    </div>
+                </div>
+
+                <div id="guessingArea" class="hidden">
+                    <div class="game-area">
+                        <h3>Make Your Guess</h3>
+                        <div class="guess-input-area">
+                            <input type="text" id="guessInput" class="guess-input" maxlength="4" placeholder="GUESS">
+                            <button class="btn" onclick="makeGuess()">Guess</button>
+                        </div>
+                        <div id="guessError" class="error-message"></div>
+                        
+                        <div class="guess-history">
+                            <h3>Your Guesses</h3>
+                            <div id="guesserGuessHistory"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="successMessage" class="success-message hidden">
+                    🎉 Congratulations! You found the word!
+                    <br>The word was: <span id="foundWord"></span>
+                    <br>Total guesses: <span id="totalGuesses"></span>
+                    <br><br>
+                    <button class="btn" onclick="resetGame()">New Game</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="instructions-section">
+            <h2>How to Play</h2>
+            <div class="instructions">
+                <h3>Game Rules</h3>
+                <ul>
+                    <li><strong>2 Players:</strong> One sets a word, one guesses</li>
+                    <li><strong>Word Length:</strong> Exactly 4 letters</li>
+                    <li><strong>Objective:</strong> Guess the word with fewest attempts</li>
+                </ul>
+
+                <h3>Feedback System</h3>
+                <ul>
+                    <li><strong>Xc</strong> = X letters correct & in right position</li>
+                    <li><strong>Xb</strong> = X letters correct but wrong position</li>
+                    <li>Example: "2c 1b" means 2 letters are perfectly placed, 1 is in the word but wrong spot</li>
+                </ul>
+
+                <h3>Example Game</h3>
+                <p><strong>Secret Word: BEST</strong></p>
+                <table class="example-table">
+                    <thead>
+                        <tr>
+                            <th>Guess</th>
+                            <th>Feedback</th>
+                            <th>Meaning</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>PEST</td>
+                            <td>3c</td>
+                            <td>E, S, T correct positions</td>
+                        </tr>
+                        <tr>
+                            <td>FIST</td>
+                            <td>2c</td>
+                            <td>S, T correct positions</td>
+                        </tr>
+                        <tr>
+                            <td>STOP</td>
+                            <td>2b</td>
+                            <td>S, T in word but wrong spots</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Strategy Tips</h3>
+                <ul>
+                    <li>Start with common vowels (A, E, I, O)</li>
+                    <li>Use feedback to eliminate letters</li>
+                    <li>Track which positions are confirmed</li>
+                    <li>Consider letter frequency in English</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feedback Button -->
+    <button class="feedback-btn" onclick="openFeedback()">💬 Feedback</button>
+
+    <!-- Feedback Modal -->
+    <div id="feedbackModal" class="feedback-modal hidden">
+        <div class="feedback-content">
+            <h2>Share Your Feedback</h2>
+            <p>Help us improve WordCode! Your feedback is valuable.</p>
+            
+            <div class="feedback-form">
+                <label>Overall Rating:</label>
+                <div class="rating-stars" id="ratingStars">
+                    <span class="star" data-rating="1">⭐</span>
+                    <span class="star" data-rating="2">⭐</span>
+                    <span class="star" data-rating="3">⭐</span>
+                    <span class="star" data-rating="4">⭐</span>
+                    <span class="star" data-rating="5">⭐</span>
+                </div>
+
+                <label>Feedback Category:</label>
+                <select id="feedbackCategory">
+                    <option value="general">General Feedback</option>
+                    <option value="bug">Bug Report</option>
+                    <option value="feature">Feature Request</option>
+                    <option value="ui">User Interface</option>
+                    <option value="gameplay">Gameplay</option>
+                </select>
+
+                <label>Your Name (optional):</label>
+                <input type="text" id="feedbackName" placeholder="Enter your name">
+
+                <label>Your Feedback:</label>
+                <textarea id="feedbackText" placeholder="Tell us what you think about the game, what you liked, what could be improved, or any bugs you encountered..."></textarea>
+
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button class="btn" onclick="submitFeedback()">Submit Feedback</button>
+                    <button class="btn btn-secondary" onclick="closeFeedback()">Cancel</button>
+                </div>
+            </div>
+
+            <div id="feedbackSuccess" class="feedback-summary hidden">
+                <h3>Thank you for your feedback! 🎉</h3>
+                <p>Your input helps us make WordCode better for everyone.</p>
+                <button class="btn" onclick="closeFeedback()" style="margin-top: 15px;">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Word list from the JSON file
+        const validWords = [
+            "ABLE", "BACK", "CAGE", "DARK", "EACH", "FACE", "GAME", "HAND", "IDEA", "JOKE",
+            "KEEP", "LAST", "MAKE", "NAME", "OVER", "PAGE", "QUIT", "RACE", "SAME", "TAKE",
+            "UNIT", "VERY", "WALK", "YEAR", "ZERO", "BEAR", "CARE", "DEAR", "FEAR", "GEAR",
+            "HEAR", "NEAR", "WEAR", "TEAR", "REAL", "MEAL", "DEAL", "HEAL", "SEAL", "TEAM",
+            "BEAM", "LEAN", "MEAN", "BEAN", "SEEN", "TEEN", "BEEN", "KEEP", "DEEP",
+            "WEEK", "SEEK", "PEEK", "FEEL", "REEL", "PEEL", "HEEL", "TREE", "FREE", "KNEE",
+            "FEED", "NEED", "SEED", "WEED", "DEED", "REED", "BEER", "DEER", "PEER", "SEER",
+            "DOOR", "POOR", "MOON", "SOON", "NOON", "ROOM", "BOOM", "ZOOM", "COOL", "POOL",
+            "TOOL", "FOOL", "WOOL", "BOOK", "LOOK", "TOOK", "COOK", "HOOK", "GOOD", "FOOD",
+            "WOOD", "MOOD", "HOOD", "BOOT", "ROOT", "FOOT", "SHOT", "SPOT", "PLOT", "SLOT",
+            "KNOT", "CLOT", "BOAT", "COAT", "GOAT", "SOAP", "ROAD", "LOAD", "TOAD",
+            "BOLD", "COLD", "FOLD", "GOLD", "HOLD", "MOLD", "SOLD", "TOLD", "CARD", "HARD",
+            "YARD", "WARD", "BIRD", "WORD", "LORD", "CORD", "FORD", "PARK", "DARK", "MARK",
+            "BARK", "LARK", "FARM", "HARM", "WARM", "CALM", "PALM", "BALL", "CALL",
+            "FALL", "HALL", "MALL", "TALL", "WALL", "TALK", "WALK", "SALT", "HALT",
+            "BALD", "WILD", "MILD", "WIND", "FIND", "BIND", "KIND", "MIND",
+            "FINE", "LINE", "MINE", "NINE", "PINE", "VINE", "WINE", "DINE", "SINE",
+            "FIRE", "HIRE", "TIRE", "WIRE", "DIRE", "SIRE", "LIFE", "WIFE", "SAFE", "CAFE", "LAKE", "MAKE", "TAKE", "WAKE", "CAKE", "BAKE", "FAKE", "RAKE",
+            "LIKE", "BIKE", "HIKE", "MIKE", "PIKE", "JOKE", "POKE", "COKE",
+            "HOPE", "ROPE", "POPE", "COPE", "MOPE", "BONE", "CONE", "DONE", "GONE",
+            "LONE", "NONE", "TONE", "ZONE", "HOME", "COME", "DOME", "SOME",
+            "TOME", "ROME", "GAME", "FAME", "NAME", "SAME", "TAME", "LAME", "CAME", "TIME", "LIME", "MIME", "DIME",
+            "BLUE", "CLUE", "GLUE", "TRUE", "CREW", "GREW", "BREW", "DREW", "FLEW", "KNEW",
+            "BLEW", "CHEW", "STEW", "VIEW", "SHOW", "KNOW", "GROW", "SLOW", "BLOW", "FLOW",
+            "GLOW", "PLOW", "SNOW", "CROW", "BROW", "BOWL", "FOWL", "HOWL", "COWL",
+            "DOWN", "TOWN", "GOWN", "DAWN", "FAWN", "LAWN", "PAWN", "YAWN", "PLAY", "CLAY", "GRAY", "PRAY",
+            "STAY", "AWAY", "SWAY", "DAYS", "WAYS", "SAYS", "PAYS", "LAYS", "RAYS",
+            "BAYS", "HAYS", "JAYS", "MAYS", "KEYS", "TOYS", "BOYS", "JOYS", "BUYS", "GUYS",
+            "PLUS", "THUS", "JUST", "MUST", "DUST", "RUST", "BUST", "GUST", "LUST",
+            "BEST", "TEST", "REST", "NEST", "WEST", "PEST", "FEST", "ZEST",
+            "PAST", "FAST", "LAST", "CAST", "VAST", "MAST", "EAST", "FIST", "LIST", "MIST",
+            "COST", "HOST", "LOST", "MOST", "POST", "MICE", "NICE", "RICE", "DICE", "VICE", "PLACE", "SPACE", "GRACE", "TRACE", "BRACE", "PEACE", "PIECE", "DANCE",
+            "FENCE", "HENCE", "DENSE", "SENSE", "TENSE", "SINCE", "MINCE",
+            "ONCE", "SOUND", "ROUND", "FOUND", "BOUND", "POUND", "MOUND",
+            "WOUND", "HOUND", "MOUNT", "COUNT", "FRONT", "GRUNT", "BLUNT", "STUNT", "POINT",
+            "JOINT", "PRINT", "FLINT", "GIANT", "PLANT", "GRANT", "SLANT", "MEANT", "SPENT",
+            "SCENT", "EVENT", "AGENT", "CENT", "SENT", "WENT", "BENT", "RENT", "TENT", "VENT",
+            "DENT", "LENT", "MINT", "HINT", "TINT", "PINT", "LINT", "WANT", "HUNT",
+            "FONT", "ABOUT", "SHOUT", "SCOUT", "ROUTE", "SNOUT", "TROUT",
+            "DOUBT", "MOUTH", "SOUTH", "YOUTH", "TRUTH", "TOOTH", "BOOTH", "CLOTH", "BROTH",
+            "BOTH", "MOTH", "OATH", "PATH", "BATH", "MATH", "EARTH", "BIRTH", "WORTH",
+            "FORTH", "NORTH", "SIXTH", "WITH", "MYTH", "PITH", "RICH", "SUCH", "MUCH", "TOUCH",
+            "LUNCH", "BUNCH", "PUNCH", "HUNCH", "WHICH", "TEACH", "REACH", "BEACH", "PEACH",
+            "COACH", "ROACH", "PATCH", "MATCH", "CATCH", "WATCH", "BATCH", "LATCH", "HATCH",
+            "RANCH", "BENCH", "PINCH", "INCH", "PITCH", "WITCH", "DITCH",
+            "CHIP", "SHIP", "TRIP", "GRIP", "SLIP", "FLIP",
+            "CLIP", "WHIP", "SKIP", "DRIP", "SHOP", "CHOP", "DROP", "STOP", "CROP",
+            "PROP", "FLOP", "PLOP", "SLOP", "SNAP", "TRAP", "WRAP", "CLAP", "FLAP", "SLAP",
+            "SWAP", "CHAP", "HEAP", "LEAP", "REAP", "SOAP", "STEP", "PREP", "KEEP", "DEEP", "SEEP", "WEEP", "BEEP", "PEEP", "JEEP",
+            "HILL", "KILL", "MILL", "PILL", "WILL",
+            "FILL", "BILL", "GILL", "TILL", "SILL", "DILL", "FULL", "PULL", "BULL", "DULL",
+            "HULL", "LULL", "MULL", "NULL", "SELL", "TELL", "BELL", "CELL", "DELL",
+            "FELL", "HELL", "JELL", "WELL", "YELL", "ROLL", "POLL", "TOLL", "DOLL", "MOLL", "TALL",
+            "BOWL", "FOWL", "HOWL", "JOWL",
+            "COWL", "OWLS", "YOWL", "HAIL", "JAIL", "MAIL", "NAIL", "PAIL", "RAIL", "SAIL", "TAIL",
+            "WAIL", "FAIL", "BAIL", "MALE", "PALE", "SALE", "TALE",
+            "VALE", "WALE", "YALE", "BALE", "DALE", "GALE", "HALE", "KALE", "HOLE", "POLE", "ROLE",
+            "SOLE", "MOLE", "VOLE", "DOLE", "BOLE", "COLE", "JOLE", "WHOLE", "STOLE", "TILE", "PILE", "FILE", 
+            "MILE", "BILE", "VILE", "RILE", "WILE", "WHILE", "SMILE", "ISLE"
+        ];
+
+        // Game state
+        let gameState = {
+            mode: null,
+            secretWord: null,
+            guesses: [],
+            isGameOver: false,
+            isComputerMode: false
+        };
+
+        // Feedback system
+        let feedbackData = {
+            rating: 0,
+            category: '',
+            name: '',
+            feedback: '',
+            timestamp: '',
+            gameData: null
+        };
+
+        function resetGame() {
+            // Reset game state
+            gameState = {
+                mode: null,
+                secretWord: null,
+                guesses: [],
+                isGameOver: false,
+                isComputerMode: false
+            };
+            
+            // Reset UI
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Hide all views
+            document.getElementById('setterView').classList.add('hidden');
+            document.getElementById('guesserView').classList.add('hidden');
+            document.getElementById('waitingForGuesses').classList.add('hidden');
+            document.getElementById('wordSetterSection').classList.remove('hidden');
+            document.getElementById('guessingArea').classList.add('hidden');
+            document.getElementById('waitingForWord').classList.remove('hidden');
+            document.getElementById('successMessage').classList.add('hidden');
+            document.getElementById('computerModeMessage').classList.add('hidden');
+            
+            // Clear histories and inputs
+            document.getElementById('guesserGuessHistory').innerHTML = '';
+            document.getElementById('setterGuessHistory').innerHTML = '';
+            document.getElementById('secretWord').value = '';
+            document.getElementById('guessInput').value = '';
+            document.getElementById('setterError').textContent = '';
+            document.getElementById('guessError').textContent = '';
+        }
+
+        function selectMode(mode, buttonElement) {
+            gameState.mode = mode;
+            gameState.isComputerMode = false;
+            
+            // Update button states
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            buttonElement.classList.add('active');
+            
+            // Show appropriate view
+            if (mode === 'setter') {
+                document.getElementById('setterView').classList.remove('hidden');
+                document.getElementById('guesserView').classList.add('hidden');
+                document.getElementById('wordSetterSection').classList.remove('hidden');
+                document.getElementById('waitingForGuesses').classList.add('hidden');
+            } else {
+                document.getElementById('guesserView').classList.remove('hidden');
+                document.getElementById('setterView').classList.add('hidden');
+                document.getElementById('waitingForWord').classList.remove('hidden');
+                document.getElementById('guessingArea').classList.add('hidden');
+                document.getElementById('computerModeMessage').classList.add('hidden');
+                
+                // For demo purposes, allow manual word setting simulation
+                // In a real two-player game, you'd wait for the setter
+                setTimeout(() => {
+                    document.getElementById('waitingForWord').classList.add('hidden');
+                    document.getElementById('guessingArea').classList.remove('hidden');
+                }, 1000);
+            }
+        }
+
+        function playWithComputer() {
+            // Reset and set up computer mode
+            resetGame();
+            
+            // Set a random word for the computer
+            const randomIndex = Math.floor(Math.random() * validWords.length);
+            gameState.secretWord = validWords[randomIndex];
+            gameState.mode = 'guesser';
+            gameState.isComputerMode = true;
+            
+            console.log('Computer selected word:', gameState.secretWord); // For debugging
+            
+            // Update UI
+            document.getElementById('guesserView').classList.remove('hidden');
+            document.getElementById('setterView').classList.add('hidden');
+            document.getElementById('guessingArea').classList.remove('hidden');
+            document.getElementById('waitingForWord').classList.add('hidden');
+            document.getElementById('computerModeMessage').classList.remove('hidden');
+        }
+
+        function setWord() {
+            const input = document.getElementById('secretWord');
+            const word = input.value.toUpperCase();
+            const errorDiv = document.getElementById('setterError');
+            
+            // Validate word
+            if (word.length !== 4) {
+                errorDiv.textContent = 'Word must be exactly 4 letters long';
+                return;
+            }
+            
+            if (!validWords.includes(word)) {
+                errorDiv.textContent = 'Please enter a valid English word from the word list';
+                return;
+            }
+            
+            // Set the word
+            gameState.secretWord = word;
+            errorDiv.textContent = '';
+            
+            // Update UI
+            document.getElementById('displaySecretWord').textContent = word;
+            document.getElementById('wordSetterSection').classList.add('hidden');
+            document.getElementById('waitingForGuesses').classList.remove('hidden');
+            
+            // Clear input
+            input.value = '';
+        }
+
+        function makeGuess() {
+            if (gameState.isGameOver) return;
+            
+            const input = document.getElementById('guessInput');
+            const guess = input.value.toUpperCase();
+            const errorDiv = document.getElementById('guessError');
+            
+            // Validate guess
+            if (guess.length !== 4) {
+                errorDiv.textContent = 'Guess must be exactly 4 letters long';
+                return;
+            }
+            
+            if (!validWords.includes(guess)) {
+                errorDiv.textContent = 'Please enter a valid English word from the word list';
+                return;
+            }
+            
+            // Clear error
+            errorDiv.textContent = '';
+            
+            // Get the target word (use actual secret word if set, otherwise generate random for demo)
+            let targetWord = gameState.secretWord;
+            if (!targetWord && !gameState.isComputerMode) {
+                // For demo when playing as guesser without setter - pick random word
+                const randomIndex = Math.floor(Math.random() * validWords.length);
+                targetWord = validWords[randomIndex];
+                gameState.secretWord = targetWord;
+            }
+            
+            // Calculate feedback
+            const feedback = calculateFeedback(guess, targetWord);
+            
+            // Add to guess history
+            gameState.guesses.push({ word: guess, feedback: feedback });
+            updateGuessHistory(guess, feedback);
+            
+            // Check for win
+            if (guess === targetWord) {
+                gameState.isGameOver = true;
+                document.getElementById('foundWord').textContent = targetWord;
+                document.getElementById('successMessage').classList.remove('hidden');
+                document.getElementById('totalGuesses').textContent = gameState.guesses.length;
+                document.getElementById('guessingArea').classList.add('hidden');
+            }
+            
+            // Clear input
+            input.value = '';
+            input.focus();
+        }
+
+        function calculateFeedback(guess, target) {
+            let correctPosition = 0;
+            let wrongPosition = 0;
+            
+            const targetArray = target.split('');
+            const guessArray = guess.split('');
+            const used = new Array(4).fill(false);
+            const matched = new Array(4).fill(false);
+            
+            // Check for correct positions
+            for (let i = 0; i < 4; i++) {
+                if (guessArray[i] === targetArray[i]) {
+                    correctPosition++;
+                    used[i] = true;
+                    matched[i] = true;
+                }
+            }
+            
+            // Check for wrong positions
+            for (let i = 0; i < 4; i++) {
+                if (!matched[i]) {
+                    for (let j = 0; j < 4; j++) {
+                        if (!used[j] && guessArray[i] === targetArray[j]) {
+                            wrongPosition++;
+                            used[j] = true;
+                            break;
+                        }
+                    }
+                }
+            }
+            
+            // Format feedback
+            let feedback = '';
+            if (correctPosition > 0) feedback += `${correctPosition}c`;
+            if (wrongPosition > 0) {
+                if (feedback) feedback += ' ';
+                feedback += `${wrongPosition}b`;
+            }
+            if (!feedback) feedback = '0c 0b';
+            
+            return feedback;
+        }
+
+        function updateGuessHistory(guess, feedback) {
+            const historyDiv = document.getElementById('guesserGuessHistory');
+            const guessItem = document.createElement('div');
+            guessItem.className = 'guess-item';
+            guessItem.innerHTML = `
+                <span class="guess-word">${guess}</span>
+                <span class="feedback">${feedback}</span>
+            `;
+            historyDiv.appendChild(guessItem);
+            
+            // Also update setter's view if in setter mode
+            if (gameState.mode === 'setter') {
+                const setterHistoryDiv = document.getElementById('setterGuessHistory');
+                const setterGuessItem = guessItem.cloneNode(true);
+                setterHistoryDiv.appendChild(setterGuessItem);
+            }
+        }
+
+        // Feedback Modal Functions
+        function openFeedback() {
+            // Option 1: Direct to Google Form (replace with your actual form URL)
+            const googleFormUrl = "https://forms.gle/YOUR_FORM_ID_HERE";
+            window.open(googleFormUrl, '_blank');
+            
+            // Option 2: Show modal (current implementation)
+            // document.getElementById('feedbackModal').classList.remove('hidden');
+            
+            // Capture current game data for context
+            feedbackData.gameData = {
+                mode: gameState.mode,
+                guesses: gameState.guesses.length,
+                completed: gameState.isGameOver,
+                computerMode: gameState.isComputerMode
+            };
+        }
+
+        function closeFeedback() {
+            document.getElementById('feedbackModal').classList.add('hidden');
+            
+            // Reset feedback form
+            document.getElementById('feedbackSuccess').classList.add('hidden');
+            document.querySelector('.feedback-form').classList.remove('hidden');
+            document.getElementById('feedbackText').value = '';
+            document.getElementById('feedbackName').value = '';
+            document.getElementById('feedbackCategory').value = 'general';
+            
+            // Reset rating stars
+            document.querySelectorAll('.star').forEach(star => {
+                star.classList.remove('active');
+            });
+            feedbackData.rating = 0;
+        }
+
+        function submitFeedback() {
+            const name = document.getElementById('feedbackName').value;
+            const text = document.getElementById('feedbackText').value;
+            const category = document.getElementById('feedbackCategory').value;
+            
+            if (!text.trim()) {
+                alert('Please enter your feedback before submitting.');
+                return;
+            }
+            
+            // Collect feedback data
+            feedbackData.name = name;
+            feedbackData.feedback = text;
+            feedbackData.category = category;
+            feedbackData.timestamp = new Date().toISOString();
+            
+            // In a real application, you would send this to a server
+            // For now, we'll store it locally and show success message
+            console.log('Feedback submitted:', feedbackData);
+            
+            // Store in localStorage for demonstration
+            const existingFeedback = JSON.parse(localStorage.getItem('wordCodeFeedback') || '[]');
+            existingFeedback.push(feedbackData);
+            localStorage.setItem('wordCodeFeedback', JSON.stringify(existingFeedback));
+            
+            // Show success message
+            document.querySelector('.feedback-form').classList.add('hidden');
+            document.getElementById('feedbackSuccess').classList.remove('hidden');
+        }
+
+        // Rating stars functionality
+        document.querySelectorAll('.star').forEach(star => {
+            star.addEventListener('click', function() {
+                const rating = parseInt(this.dataset.rating);
+                feedbackData.rating = rating;
+                
+                // Update star display
+                document.querySelectorAll('.star').forEach((s, index) => {
+                    if (index < rating) {
+                        s.classList.add('active');
+                    } else {
+                        s.classList.remove('active');
+                    }
+                });
+            });
+            
+            star.addEventListener('mouseover', function() {
+                const rating = parseInt(this.dataset.rating);
+                document.querySelectorAll('.star').forEach((s, index) => {
+                    if (index < rating) {
+                        s.style.color = '#ffc107';
+                    } else {
+                        s.style.color = '#ddd';
+                    }
+                });
+            });
+            
+            star.addEventListener('mouseout', function() {
+                document.querySelectorAll('.star').forEach((s, index) => {
+                    if (index < feedbackData.rating) {
+                        s.style.color = '#ffc107';
+                    } else {
+                        s.style.color = '#ddd';
+                    }
+                });
+            });
+        });
+
+        // Allow Enter key to submit
+        document.getElementById('secretWord').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') setWord();
+        });
+
+        document.getElementById('guessInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') makeGuess();
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('feedbackModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeFeedback();
+            }
+        });
+
+        // Add keyboard shortcuts info
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add tooltips for better UX
+            const inputs = document.querySelectorAll('input');
+            inputs.forEach(input => {
+                input.setAttribute('title', 'Press Enter to submit');
+            });
+        });
+    </script>
+</body>
+</html>
