@@ -650,65 +650,80 @@
     <script>
         // Word list from the JSON file
         const validWords = [
-            "ABLE", "BACK", "CAGE", "DARK", "EACH", "FACE", "GAME", "HAND", "IDEA", "JOKE",
-            "KEEP", "LAST", "MAKE", "NAME", "OVER", "PAGE", "QUIT", "RACE", "SAME", "TAKE",
-            "UNIT", "VERY", "WALK", "YEAR", "ZERO", "BEAR", "CARE", "DEAR", "FEAR", "GEAR",
-            "HEAR", "NEAR", "WEAR", "TEAR", "REAL", "MEAL", "DEAL", "HEAL", "SEAL", "TEAM",
-            "BEAM", "LEAN", "MEAN", "BEAN", "SEEN", "TEEN", "BEEN", "KEEP", "DEEP",
-            "WEEK", "SEEK", "PEEK", "FEEL", "REEL", "PEEL", "HEEL", "TREE", "FREE", "KNEE",
-            "FEED", "NEED", "SEED", "WEED", "DEED", "REED", "BEER", "DEER", "PEER", "SEER",
-            "DOOR", "POOR", "MOON", "SOON", "NOON", "ROOM", "BOOM", "ZOOM", "COOL", "POOL",
-            "TOOL", "FOOL", "WOOL", "BOOK", "LOOK", "TOOK", "COOK", "HOOK", "GOOD", "FOOD",
-            "WOOD", "MOOD", "HOOD", "BOOT", "ROOT", "FOOT", "SHOT", "SPOT", "PLOT", "SLOT",
-            "KNOT", "CLOT", "BOAT", "COAT", "GOAT", "SOAP", "ROAD", "LOAD", "TOAD",
-            "BOLD", "COLD", "FOLD", "GOLD", "HOLD", "MOLD", "SOLD", "TOLD", "CARD", "HARD",
-            "YARD", "WARD", "BIRD", "WORD", "LORD", "CORD", "FORD", "PARK", "DARK", "MARK",
-            "BARK", "LARK", "FARM", "HARM", "WARM", "CALM", "PALM", "BALL", "CALL",
-            "FALL", "HALL", "MALL", "TALL", "WALL", "TALK", "WALK", "SALT", "HALT",
-            "BALD", "WILD", "MILD", "WIND", "FIND", "BIND", "KIND", "MIND",
-            "FINE", "LINE", "MINE", "NINE", "PINE", "VINE", "WINE", "DINE", "SINE",
-            "FIRE", "HIRE", "TIRE", "WIRE", "DIRE", "SIRE", "LIFE", "WIFE", "SAFE", "CAFE", "LAKE", "MAKE", "TAKE", "WAKE", "CAKE", "BAKE", "FAKE", "RAKE",
-            "LIKE", "BIKE", "HIKE", "MIKE", "PIKE", "JOKE", "POKE", "COKE",
-            "HOPE", "ROPE", "POPE", "COPE", "MOPE", "BONE", "CONE", "DONE", "GONE",
-            "LONE", "NONE", "TONE", "ZONE", "HOME", "COME", "DOME", "SOME",
-            "TOME", "ROME", "GAME", "FAME", "NAME", "SAME", "TAME", "LAME", "CAME", "TIME", "LIME", "MIME", "DIME",
-            "BLUE", "CLUE", "GLUE", "TRUE", "CREW", "GREW", "BREW", "DREW", "FLEW", "KNEW",
-            "BLEW", "CHEW", "STEW", "VIEW", "SHOW", "KNOW", "GROW", "SLOW", "BLOW", "FLOW",
-            "GLOW", "PLOW", "SNOW", "CROW", "BROW", "BOWL", "FOWL", "HOWL", "COWL",
-            "DOWN", "TOWN", "GOWN", "DAWN", "FAWN", "LAWN", "PAWN", "YAWN", "PLAY", "CLAY", "GRAY", "PRAY",
-            "STAY", "AWAY", "SWAY", "DAYS", "WAYS", "SAYS", "PAYS", "LAYS", "RAYS",
-            "BAYS", "HAYS", "JAYS", "MAYS", "KEYS", "TOYS", "BOYS", "JOYS", "BUYS", "GUYS",
-            "PLUS", "THUS", "JUST", "MUST", "DUST", "RUST", "BUST", "GUST", "LUST",
-            "BEST", "TEST", "REST", "NEST", "WEST", "PEST", "FEST", "ZEST",
-            "PAST", "FAST", "LAST", "CAST", "VAST", "MAST", "EAST", "FIST", "LIST", "MIST",
-            "COST", "HOST", "LOST", "MOST", "POST", "MICE", "NICE", "RICE", "DICE", "VICE", "PLACE", "SPACE", "GRACE", "TRACE", "BRACE", "PEACE", "PIECE", "DANCE",
-            "FENCE", "HENCE", "DENSE", "SENSE", "TENSE", "SINCE", "MINCE",
-            "ONCE", "SOUND", "ROUND", "FOUND", "BOUND", "POUND", "MOUND",
-            "WOUND", "HOUND", "MOUNT", "COUNT", "FRONT", "GRUNT", "BLUNT", "STUNT", "POINT",
-            "JOINT", "PRINT", "FLINT", "GIANT", "PLANT", "GRANT", "SLANT", "MEANT", "SPENT",
-            "SCENT", "EVENT", "AGENT", "CENT", "SENT", "WENT", "BENT", "RENT", "TENT", "VENT",
-            "DENT", "LENT", "MINT", "HINT", "TINT", "PINT", "LINT", "WANT", "HUNT",
-            "FONT", "ABOUT", "SHOUT", "SCOUT", "ROUTE", "SNOUT", "TROUT",
-            "DOUBT", "MOUTH", "SOUTH", "YOUTH", "TRUTH", "TOOTH", "BOOTH", "CLOTH", "BROTH",
-            "BOTH", "MOTH", "OATH", "PATH", "BATH", "MATH", "EARTH", "BIRTH", "WORTH",
-            "FORTH", "NORTH", "SIXTH", "WITH", "MYTH", "PITH", "RICH", "SUCH", "MUCH", "TOUCH",
-            "LUNCH", "BUNCH", "PUNCH", "HUNCH", "WHICH", "TEACH", "REACH", "BEACH", "PEACH",
-            "COACH", "ROACH", "PATCH", "MATCH", "CATCH", "WATCH", "BATCH", "LATCH", "HATCH",
-            "RANCH", "BENCH", "PINCH", "INCH", "PITCH", "WITCH", "DITCH",
-            "CHIP", "SHIP", "TRIP", "GRIP", "SLIP", "FLIP",
-            "CLIP", "WHIP", "SKIP", "DRIP", "SHOP", "CHOP", "DROP", "STOP", "CROP",
-            "PROP", "FLOP", "PLOP", "SLOP", "SNAP", "TRAP", "WRAP", "CLAP", "FLAP", "SLAP",
-            "SWAP", "CHAP", "HEAP", "LEAP", "REAP", "SOAP", "STEP", "PREP", "KEEP", "DEEP", "SEEP", "WEEP", "BEEP", "PEEP", "JEEP",
-            "HILL", "KILL", "MILL", "PILL", "WILL",
-            "FILL", "BILL", "GILL", "TILL", "SILL", "DILL", "FULL", "PULL", "BULL", "DULL",
-            "HULL", "LULL", "MULL", "NULL", "SELL", "TELL", "BELL", "CELL", "DELL",
-            "FELL", "HELL", "JELL", "WELL", "YELL", "ROLL", "POLL", "TOLL", "DOLL", "MOLL", "TALL",
-            "BOWL", "FOWL", "HOWL", "JOWL",
-            "COWL", "OWLS", "YOWL", "HAIL", "JAIL", "MAIL", "NAIL", "PAIL", "RAIL", "SAIL", "TAIL",
-            "WAIL", "FAIL", "BAIL", "MALE", "PALE", "SALE", "TALE",
-            "VALE", "WALE", "YALE", "BALE", "DALE", "GALE", "HALE", "KALE", "HOLE", "POLE", "ROLE",
-            "SOLE", "MOLE", "VOLE", "DOLE", "BOLE", "COLE", "JOLE", "WHOLE", "STOLE", "TILE", "PILE", "FILE", 
-            "MILE", "BILE", "VILE", "RILE", "WILE", "WHILE", "SMILE", "ISLE"
+            "ABLE", "ACID", "AFAR", "ALSO", "AREA", "ARMY", "AUTO", "AVID", "AWAY", 
+            "ACHE", "AGED", "AIDE", "AIRY", "ALTO", "AMEN", "ANTE", "ARCH", "ATOM", "AUNT",
+
+            "BACK", "BALD", "BALL", "BAND", "BARK", "BATH", "BEAM", "BEAN", "BEAR", "BEAT", "BEEF", "BEEN", "BEEP", "BEER", "BELL", "BENT", "BEST", "BIKE", "BILL", "BIND", "BIRD", "BITE", "BLOW", "BLUE", "BOAT", "BODY", "BOLD", "BOMB", "BONE", "BOOK", "BOOM", "BOOT", "BORE", "BOTH", "BOWL", "BOYS", "BULK", "BULL", "BURN", "BUSY", "BUYS",
+            "BARN", "BASE", "BASH", "BASS", "BAYS", "BEAD", "BELL", "BENT", "BOSS", "BOUT",
+
+            "CAGE", "CAKE", "CALL", "CALM", "CAME", "CAMP", "CARD", "CARE", "CARS", "CASH", "CAST", "CATS", "CAVE", "CELL", "CENT", "CHAT", "CHEF", "CHIN", "CHIP", "CITY", "CLAM", "CLAP", "CLAY", "CLIP", "CLUB", "COAT", "CODE", "COIN", "COLD", "COME", "CONE", "COOK", "COOL", "COPY", "CORD", "CORN", "COST", "COZY", "CREW", "CROP", "CROW", "CURE", "CUTE",
+            "CALF", "CANE", "CAST", "CHAR", "CHOP", "CLAW", "COIL", "COLA", "COLT", "CRAB",
+
+            "DARE", "DARK", "DASH", "DATA", "DATE", "DAWN", "DAYS", "DEAL", "DEAR", "DEBT", "DECK", "DEEP", "DEER", "DESK", "DICE", "DIET", "DIRT", "DISH", "DIVE", "DOCK", "DOGS", "DONE", "DOOR", "DOVE", "DOWN", "DRAW", "DREW", "DROP", "DRUM", "DUCK", "DULL", "DUST", "DUTY",
+            "DAIS", "DAMP", "DARN", "DEAF", "DEED", "DEEM", "DENY", "DIAL", "DIME", "DINE",
+
+            "EACH", "EARN", "EARS", "EASY", "ECHO", "EDGE", "EGGS", "ELSE", "EVEN", "EVER", "EVIL", "EXAM", "EXIT", "EYES",
+            "EASE", "EDIT", "ELMS", "EMIT", "ENVY", "EPIC", "ERAS", "ETCH", "EURO", "EYED",
+
+            "FACE", "FACT", "FAIL", "FAIR", "FALL", "FAME", "FARM", "FAST", "FATE", "FEAR", "FEAT", "FEED", "FEEL", "FEET", "FELL", "FELT", "FERN", "FILE", "FILL", "FILM", "FIND", "FINE", "FIRE", "FIRM", "FISH", "FIST", "FITS", "FIVE", "FLAG", "FLAP", "FLAT", "FLEA", "FLEW", "FLIP", "FLOW", "FOLK", "FOOD", "FOOL", "FOOT", "FORD", "FORK", "FORM", "FORT", "FOUR", "FREE", "FROM", "FUEL", "FULL", "FUND", "FURY",
+            "FADE", "FANG", "FARM", "FATE", "FINE", "FLUX", "FOAM", "FOIL", "FOND", "FORK",
+
+            "GAIN", "GAME", "GATE", "GAVE", "GEAR", "GIFT", "GIRL", "GIVE", "GLAD", "GLOW", "GOAL", "GOAT", "GODS", "GOES", "GOLD", "GOLF", "GONE", "GOOD", "GRAB", "GRAY", "GREW", "GRID", "GRIN", "GROW", "GULF", "GUNS", "GUYS",
+            "GALE", "GANG", "GASP", "GAZE", "GENE", "GEMS", "GIST", "GLUE", "GOON", "GRIP",
+
+            "HAIR", "HALF", "HALL", "HAND", "HANG", "HARD", "HARM", "HASH", "HATE", "HAVE", "HEAD", "HEAL", "HEAR", "HEAT", "HEEL", "HEIR", "HELD", "HELL", "HELP", "HERO", "HIDE", "HIGH", "HILL", "HINT", "HIRE", "HITS", "HOLD", "HOLE", "HOLY", "HOME", "HOOD", "HOOK", "HOPE", "HORN", "HOST", "HOUR", "HUGE", "HULK", "HUNG", "HUNT", "HURT", "HUSH", "HYMN", "HYPE", 
+            "HAIL", "HAZE", "HEAP", "HEED", "HERB", "HIVE", "HOAX", "HOGS", "HOOT", "HUES",
+
+            "ICON", "IDEA", "IDLE", "INCH", "INTO", "IRON", "ISLE",
+            "ICED", "ITEM", "IMPS", "INFO", "INNS", "IONS", "ITCH", "IVY", "IDOL", "IMAG",
+
+            "JAIL", "JANE", "JOKE", "JULY", "JUMP", "JUNE", "JURY", "JUST",
+            "JADE", "JAZZ", "JEAN", "JEEP", "JEST", "JIGS", "JOIN", "JOLT", "JOWL", "JUNK",
+
+            "KEEP", "KEPT", "KEYS", "KICK", "KIDS", "KILL", "KIND", "KING", "KISS", "KITE", "KNEE", "KNEW", "KNOW",
+            "KEEN", "KERN", "KILO", "KISS", "KNIT", "KOAL", "KNOT", "KNOB", "KUDO", "KYTE",
+
+            "LACE", "LACK", "LADY", "LAID", "LAKE", "LAMP", "LAND", "LANE", "LAST", "LATE", "LAWN", "LAZY", "LEAD", "LEAF", "LEAN", "LEAP", "LEFT", "LEGS", "LEND", "LENS", "LESS", "LIED", "LIES", "LIFE", "LIFT", "LIKE", "LINE", "LINK", "LION", "LIPS", "LIST", "LIVE", "LOAN", "LOCK", "LONG", "LOOK", "LOOP", "LORD", "LOSE", "LOST", "LOTS", "LOUD", "LOVE", "LUCK", "LUNG",
+            "LAMB", "LARD", "LASH", "LEAK", "LEAP", "LICE", "LILT", "LIME", "LINT", "LOAF",
+
+            "MADE", "MAID", "MAIL", "MAIN", "MAKE", "MALE", "MALL", "MANY", "MAPS", "MARK", "MARS", "MASK", "MASS", "MAST", "MATH", "MEAL", "MEAN", "MEAT", "MEET", "MELT", "MENU", "MESS", "MICE", "MILD", "MILE", "MILK", "MIND", "MINE", "MINT", "MISS", "MIST", "MODE", "MOLD", "MOON", "MORE", "MOST", "MOVE", "MUCH", "MUST", "MYTH",
+            "MACE", "MAGI", "MAIL", "MALT", "MANY", "MASH", "MAZE", "MEGA", "MESH", "MOAT",
+
+            "NAIL", "NAME", "NAVY", "NEAR", "NECK", "NEED", "NEST", "NEWS", "NEXT", "NICE", "NINE", "NODE", "NONE", "NOON", "NOSE", "NOTE", "NOUN",
+            "NAIL", "NAIVE", "NAPE", "NEAT", "NEON", "NICK", "NOVA", "NUDE", "NULL", "NUMB",
+
+            "OATH", "ODDS", "OILY", "OKAY", "ONCE", "ONLY", "ONTO", "OPEN", "ORAL", "OVEN", "OVER", "OWES", "OWNS",
+            "OARS", "OBEY", "OGLE", "OMEN", "OPAL", "OPUS", "ORCA", "OTTO", "OUCH", "OURS",
+
+            "PACE", "PACK", "PAGE", "PAID", "PAIN", "PAIR", "PALE", "PALM", "PARK", "PART", "PASS", "PAST", "PATH", "PEAK", "PEAR", "PEEK", "PEEL", "PETS", "PICK", "PILE", "PILL", "PINE", "PINK", "PIPE", "PLAN", "PLAY", "PLOT", "PLUG", "PLUS", "POEM", "POET", "POLE", "POLL", "POND", "POOL", "POOR", "PORT", "POST", "POUR", "PRAY", "PULL", "PUMP", "PURE", "PUSH",
+            "PACT", "PANG", "PARK", "PAVE", "PEGS", "PENS", "PINT", "PITY", "PLUM", "POPS",
+
+            "QUIT", "QUIZ",
+            "QUAD", "QUAY", "QUIP", "QUOT",
+
+            "RACE", "RAIN", "RANK", "RARE", "RATE", "READ", "REAL", "REAR", "RELY", "RENT", "REST", "RICE", "RICH", "RIDE", "RING", "RISE", "RISK", "ROAD", "ROCK", "ROLE", "ROLL", "ROOF", "ROOM", "ROOT", "ROPE", "ROSE", "RUDE", "RULE", "RUNS", "RUSH", "RUST",
+            "RAGE", "RAIL", "RAMP", "RAYS", "REED", "REEL", "RIOT", "ROAM", "ROAR", "RUBY",
+
+            "SAFE", "SAID", "SAIL", "SAKE", "SALE", "SALT", "SAME", "SAND", "SAVE", "SAYS", "SCAN", "SCAR", "SEAL", "SEAT", "SEED", "SEEK", "SEEM", "SEEN", "SELL", "SEND", "SENT", "SHIP", "SHIT", "SHOE", "SHOP", "SHOT", "SHOW", "SHUT", "SICK", "SIDE", "SIGN", "SILK", "SING", "SINK", "SIZE", "SKIN", "SKIP", "SLIP", "SLOW", "SNAP", "SNOW", "SOAP", "SOCK", "SOFT", "SOIL", "SOLD", "SOLE", "SOME", "SONG", "SOON", "SORT", "SOUL", "SOUP", "SOUR", "SPAM", "SPIN", "SPOT", "STAR", "STAY", "STEM", "STEP", "STEW", "STIR", "STOP", "SUCH", "SUIT", "SURE", "SURF", "SWAP", "SWIM",
+            "SAGE", "SALT", "SAND", "SASH", "SEWS", "SHED", "SHIN", "SLAB", "SLAM", "SNUG",
+
+            "TAIL", "TAKE", "TALE", "TALK", "TALL", "TANK", "TAPE", "TASK", "TAXI", "TEAM", "TEAR", "TELL", "TEND", "TENT", "TEST", "TEXT", "THAN", "THAT", "THEM", "THEN", "THEY", "THIN", "THIS", "THUS", "TICK", "TIDE", "TIED", "TIES", "TILE", "TIME", "TINY", "TIPS", "TIRE", "TOAD", "TOLD", "TONE", "TOOK", "TOOL", "TOPS", "TORN", "TOUR", "TOWN", "TOYS", "TREE", "TRIM", "TRIP", "TRUE", "TUBE", "TUNE", "TURN", "TWIN", "TYPE",
+            "TABY", "TACK", "TALE", "TARN", "TASK", "TEAL", "TEEN", "TIER", "TILT", "TOES",
+
+            "UNIT", "UPON", "USED", "USER", "USES",
+            "ULNA", "UNDO", "UNIT", "URGE", "URNS",
+
+            "VAST", "VERY", "VIEW", "VINE", "VOTE",
+            "VAIN", "VALE", "VARY", "VEIL", "VENT",
+
+            "WAGE", "WAIT", "WAKE", "WALK", "WALL", "WANT", "WARD", "WARM", "WARN", "WARS", "WASH", "WAVE", "WAYS", "WEAK", "WEAR", "WEEK", "WELL", "WENT", "WERE", "WEST", "WHAT", "WHEN", "WHIP", "WIDE", "WIFE", "WILD", "WILL", "WIND", "WINE", "WING", "WINS", "WIRE", "WISE", "WISH", "WITH", "WOKE", "WOLF", "WOOD", "WOOL", "WORD", "WORE", "WORK", "WORN", 
+            "WAFT", "WALT", "WARD", "WARP", "WASH", "WATT", "WEED", "WEEP", "WELD", "WILT",
+
+            "XENO", "XMAS", "XYLO", "XRAY",
+
+            "YARD", "YAWN", "YEAR", "YOGA", "YOUR", "YULE", "YAWN", "YELL", "YOKE", "YAWL", "YOLK",
+
+            "ZERO", "ZONE", "ZINC", "ZANY", "ZEST", "ZIPS", "ZITI", "ZOOM", "ZEBU", "ZEAL",  "ZING",  "ZORI"
         ];
 
         // Game state
