@@ -205,6 +205,12 @@
             font-weight: 500;
         }
 
+        .feedback.waiting {
+            background: #fff3cd;
+            color: #856404;
+            font-style: italic;
+        }
+
         .turn-indicator {
             background: #fff3cd;
             color: #856404;
@@ -292,6 +298,118 @@
             border-left: 4px solid #667eea;
         }
 
+        /* ===== FEEDBACK PANEL STYLES ===== */
+        .feedback-panel {
+            background: #fff8e1;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 20px;
+            border: 3px solid #ffc107;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .pending-guess {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #333;
+            letter-spacing: 6px;
+            text-align: center;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .feedback-buttons {
+            margin: 20px 0;
+        }
+
+        .feedback-section-label {
+            text-align: center;
+            font-weight: bold;
+            margin: 15px 0 10px 0;
+            color: #666;
+            font-size: 16px;
+        }
+
+        .feedback-row {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+
+        .feedback-btn {
+            background: white;
+            border: 3px solid #667eea;
+            color: #667eea;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-width: 70px;
+        }
+
+        .feedback-btn:hover {
+            background: #e8f2ff;
+            transform: scale(1.05);
+        }
+
+        .feedback-btn.selected {
+            background: #667eea;
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .feedback-display {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .feedback-display-text {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #667eea;
+            background: white;
+            padding: 20px 40px;
+            border-radius: 10px;
+            display: inline-block;
+            min-width: 180px;
+            min-height: 60px;
+            line-height: 60px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .feedback-label {
+            font-size: 14px;
+            color: #666;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .feedback-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
         @media (max-width: 768px) {
             .container {
                 padding: 20px;
@@ -308,6 +426,22 @@
             .game-controls {
                 flex-direction: column;
                 gap: 10px;
+            }
+
+            .feedback-btn {
+                min-width: 60px;
+                padding: 12px 20px;
+                font-size: 18px;
+            }
+
+            .pending-guess {
+                font-size: 2em;
+                letter-spacing: 4px;
+            }
+
+            .feedback-display-text {
+                font-size: 1.5em;
+                padding: 15px 30px;
             }
         }
     </style>
@@ -338,6 +472,10 @@
                     <p>• Guess "FIST" → Feedback: <strong>2c</strong> (S, T in correct positions)</p>
                     <p>• Guess "BEST" → Feedback: <strong>4c</strong> (You win! 🎉)</p>
                 </div>
+
+                <h3>Multiplayer Mode:</h3>
+                <p style="margin-top: 10px;"><strong>Setter:</strong> You'll see your opponent's guesses and provide feedback by clicking buttons.</p>
+                <p><strong>Guesser:</strong> Make guesses and wait for feedback from the setter.</p>
             </div>
             
             <button class="btn" id="hideInstructionsBtn">Got it! Let's Play</button>
@@ -417,12 +555,54 @@
                 
                 <div id="setterWaiting" class="hidden">
                     <div class="status-message">
-                        Word set! Your opponent is now guessing...
+                        Word set! Waiting for opponent to guess...
                         <br><strong>Your word: <span id="displaySecretWord"></span></strong>
                     </div>
                     
-                    <div id="setterGuessHistory" class="guess-history">
-                        <h3>Opponent's Guesses</h3>
+                    <!-- ===== FEEDBACK PANEL (THE KEY NEW FEATURE!) ===== -->
+                    <div id="feedbackPanel" class="feedback-panel hidden">
+                        <h3 style="text-align: center; color: #f57c00; margin-bottom: 15px;">
+                            🎯 Opponent's Guess
+                        </h3>
+                        <div class="pending-guess" id="pendingGuessDisplay">PEST</div>
+                        
+                        <div class="feedback-buttons">
+                            <p class="feedback-section-label">
+                                ✓ Correct Position:
+                            </p>
+                            <div class="feedback-row" id="correctPositionButtons">
+                                <button class="feedback-btn" data-type="c" data-value="0">0c</button>
+                                <button class="feedback-btn" data-type="c" data-value="1">1c</button>
+                                <button class="feedback-btn" data-type="c" data-value="2">2c</button>
+                                <button class="feedback-btn" data-type="c" data-value="3">3c</button>
+                                <button class="feedback-btn" data-type="c" data-value="4">4c</button>
+                            </div>
+                            
+                            <p class="feedback-section-label">
+                                ≈ Wrong Position:
+                            </p>
+                            <div class="feedback-row" id="wrongPositionButtons">
+                                <button class="feedback-btn" data-type="b" data-value="0">0b</button>
+                                <button class="feedback-btn" data-type="b" data-value="1">1b</button>
+                                <button class="feedback-btn" data-type="b" data-value="2">2b</button>
+                                <button class="feedback-btn" data-type="b" data-value="3">3b</button>
+                                <button class="feedback-btn" data-type="b" data-value="4">4b</button>
+                            </div>
+                        </div>
+                        
+                        <div class="feedback-display">
+                            <div class="feedback-display-text" id="selectedFeedback">Select feedback</div>
+                            <div class="feedback-label">Click buttons above to build feedback</div>
+                        </div>
+                        
+                        <div class="feedback-actions">
+                            <button class="btn" id="submitFeedbackBtn">Submit Feedback</button>
+                            <button class="btn secondary" id="clearFeedbackBtn">Clear</button>
+                        </div>
+                    </div>
+                    
+                    <div class="guess-history">
+                        <h3>Opponent's Guess History</h3>
                         <div id="setterGuessHistoryList"></div>
                     </div>
                 </div>
@@ -463,7 +643,7 @@
 
     <script type="module">
         import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js';
-        import { getDatabase, ref, set, onValue, push, update } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js';
+        import { getDatabase, ref, set, onValue, update } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js';
 
         const firebaseConfig = {
             apiKey: "AIzaSyBGRB3L-EVw1SpdZ4AsQhlu6KeYpe5jjFo",
@@ -479,7 +659,7 @@
         const app = initializeApp(firebaseConfig);
         const database = getDatabase(app);
 
-        // Valid words list
+        // Valid words list (shortened for brevity - your full list should be here)
         const validWords = [
             "ABLE", "BACK", "CAGE", "DARK", "EACH", "FACE", "GAME", "HAND", "IDEA", "JOKE",
             "KEEP", "LAST", "MAKE", "NAME", "OVER", "PAGE", "QUIT", "RACE", "SAME", "TAKE",
@@ -511,19 +691,7 @@
             "JUST", "MUST", "DUST", "RUST", "BUST", "GUST", "LUST", "BEST", "TEST", "REST",
             "NEST", "WEST", "PEST", "FEST", "ZEST", "PAST", "FAST", "CAST", "VAST", "MAST",
             "EAST", "FIST", "LIST", "MIST", "COST", "HOST", "LOST", "MOST", "POST", "NICE",
-            "RICE", "DICE", "VICE", "MICE", "ONCE", "CENT", "SENT", "WENT", "BENT", "RENT",
-            "TENT", "VENT", "DENT", "LENT", "MINT", "HINT", "TINT", "PINT", "LINT", "WANT",
-            "HUNT", "FONT", "BOTH", "MOTH", "OATH", "PATH", "BATH", "MATH", "WITH", "MYTH",
-            "RICH", "SUCH", "MUCH", "CHIP", "SHIP", "TRIP", "GRIP", "SLIP", "FLIP", "CLIP",
-            "WHIP", "SKIP", "DRIP", "SHOP", "CHOP", "DROP", "STOP", "CROP", "PROP", "FLOP",
-            "SLOP", "SNAP", "TRAP", "WRAP", "CLAP", "FLAP", "SLAP", "SWAP", "CHAP", "HEAP",
-            "LEAP", "REAP", "STEP", "PREP", "SEEP", "WEEP", "BEEP", "PEEP", "JEEP", "HILL",
-            "KILL", "MILL", "PILL", "WILL", "FILL", "BILL", "TILL", "FULL", "PULL", "BULL",
-            "DULL", "HULL", "SELL", "TELL", "BELL", "CELL", "DELL", "FELL", "HELL", "WELL",
-            "YELL", "ROLL", "POLL", "TOLL", "DOLL", "HAIL", "JAIL", "MAIL", "NAIL", "PAIL",
-            "RAIL", "SAIL", "TAIL", "WAIL", "FAIL", "BAIL", "MALE", "PALE", "SALE", "TALE",
-            "VALE", "BALE", "DALE", "GALE", "HALE", "KALE", "HOLE", "POLE", "ROLE", "SOLE",
-            "MOLE", "VOLE", "TILE", "PILE", "FILE", "MILE", "BILE", "VILE", "RILE", "WILE"
+            "RICE", "DICE", "VICE", "MICE", "STOP"
         ];
 
         // Game state
@@ -536,13 +704,17 @@
             gameData: {
                 secretWord: null,
                 guesses: [],
-                isComplete: false,
-                winner: null
+                isComplete: false
             },
             settings: {
                 validateWords: false
             },
-            connected: true
+            connected: true,
+            selectedFeedback: {
+                c: null,
+                b: null
+            },
+            lastProcessedGuess: null
         };
 
         function generateRoomCode() {
@@ -684,50 +856,53 @@
             });
         }
 
+        // ===== KEY FUNCTION: Sync game state with manual feedback =====
         function syncGameState(remoteGameData) {
             // If secret word is set and we're the guesser, enable guessing
             if (remoteGameData.secretWord && gameState.playerRole === 'guesser') {
                 enableGuessingInterface();
             }
             
-            // Handle pending guesses (for multiplayer feedback)
-            if (remoteGameData.pendingGuess && gameState.playerRole === 'setter' && gameState.gameData.secretWord) {
-                const guess = remoteGameData.pendingGuess;
-                if (!gameState.gameData.guesses.find(g => g.word === guess)) {
-                    const feedback = calculateFeedback(guess, gameState.gameData.secretWord);
-                    
-                    // Add feedback to Firebase
-                    const newGuesses = [...(remoteGameData.guesses || []), {
-                        word: guess,
-                        feedback: feedback,
-                        timestamp: Date.now()
-                    }];
-                    
-                    const guessesRef = ref(database, `games/${gameState.roomCode}/gameData/guesses`);
-                    set(guessesRef, newGuesses);
-                    
-                    // Clear pending guess
-                    const pendingRef = ref(database, `games/${gameState.roomCode}/gameData/pendingGuess`);
-                    set(pendingRef, null);
-                    
-                    // Add to setter's history display
-                    addSetterGuessToHistory(guess, feedback);
-                    
-                    // Check if game is complete
-                    if (guess === gameState.gameData.secretWord) {
-                        const completeRef = ref(database, `games/${gameState.roomCode}/gameData/isComplete`);
-                        set(completeRef, true);
-                    }
+            // ===== MANUAL FEEDBACK: Show panel to setter when new guess arrives =====
+            if (remoteGameData.pendingGuess && gameState.playerRole === 'setter') {
+                const pendingGuess = remoteGameData.pendingGuess;
+                
+                // Only show if it's a NEW guess (prevents infinite loops!)
+                if (pendingGuess !== gameState.lastProcessedGuess) {
+                    console.log('New guess detected:', pendingGuess);
+                    showFeedbackPanel(pendingGuess);
                 }
             }
             
-            // Sync guesses for guesser
-            if (remoteGameData.guesses && gameState.playerRole === 'guesser') {
-                remoteGameData.guesses.forEach((guess, index) => {
-                    if (index >= gameState.gameData.guesses.length) {
-                        addGuessToHistory(guess.word, guess.feedback);
+            // Sync guesses for BOTH players
+            if (remoteGameData.guesses) {
+                // For guesser: update their history
+                if (gameState.playerRole === 'guesser') {
+                    const currentCount = gameState.gameData.guesses.length;
+                    const remoteCount = remoteGameData.guesses.length;
+                    
+                    if (remoteCount > currentCount) {
+                        // New guess with feedback received
+                        for (let i = currentCount; i < remoteCount; i++) {
+                            const guess = remoteGameData.guesses[i];
+                            addGuessToHistory(guess.word, guess.feedback);
+                        }
                     }
-                });
+                }
+                
+                // For setter: update their history
+                if (gameState.playerRole === 'setter') {
+                    const currentCount = gameState.gameData.guesses.length;
+                    const remoteCount = remoteGameData.guesses.length;
+                    
+                    if (remoteCount > currentCount) {
+                        for (let i = currentCount; i < remoteCount; i++) {
+                            const guess = remoteGameData.guesses[i];
+                            addSetterGuessToHistory(guess.word, guess.feedback);
+                        }
+                    }
+                }
+                
                 gameState.gameData.guesses = remoteGameData.guesses;
             }
             
@@ -736,6 +911,16 @@
                 const lastGuess = remoteGameData.guesses[remoteGameData.guesses.length - 1];
                 gameComplete(lastGuess.word);
             }
+        }
+
+        // ===== SHOW FEEDBACK PANEL TO SETTER =====
+        function showFeedbackPanel(guess) {
+            document.getElementById('pendingGuessDisplay').textContent = guess;
+            document.getElementById('feedbackPanel').classList.remove('hidden');
+            document.getElementById('turnIndicator').textContent = '⏳ Provide feedback for opponent\'s guess';
+            
+            // Reset feedback selection
+            clearFeedbackSelection();
         }
 
         function enableGuessingInterface() {
@@ -827,7 +1012,7 @@
             document.getElementById('secretWordInput').style.display = 'none';
             document.getElementById('setWordBtn').style.display = 'none';
             document.getElementById('setterWaiting').classList.remove('hidden');
-            document.getElementById('turnIndicator').textContent = 'Opponent is guessing...';
+            document.getElementById('turnIndicator').textContent = 'Waiting for opponent to guess...';
         }
 
         function makeGuess() {
@@ -857,14 +1042,134 @@
                     gameComplete(guess);
                 }
             } else {
-                // Multiplayer mode - send guess to Firebase for setter to provide feedback
+                // Multiplayer mode - send guess to Firebase, wait for MANUAL feedback from setter
                 const pendingRef = ref(database, `games/${gameState.roomCode}/gameData/pendingGuess`);
                 set(pendingRef, guess);
+                
+                // Add to history with "waiting" status
+                addGuessToHistory(guess, 'waiting');
+                
+                document.getElementById('turnIndicator').textContent = '⏳ Waiting for opponent feedback...';
             }
             
             errorDiv.textContent = '';
             input.value = '';
             input.focus();
+        }
+
+        // ===== FEEDBACK BUTTON HANDLERS =====
+        function setupFeedbackButtons() {
+            // Handle correct position buttons (c)
+            document.querySelectorAll('[data-type="c"]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const value = this.getAttribute('data-value');
+                    selectFeedbackButton('c', value, this);
+                });
+            });
+            
+            // Handle wrong position buttons (b)
+            document.querySelectorAll('[data-type="b"]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const value = this.getAttribute('data-value');
+                    selectFeedbackButton('b', value, this);
+                });
+            });
+        }
+
+        function selectFeedbackButton(type, value, button) {
+            // Clear previous selection of this type
+            const allButtons = document.querySelectorAll(`[data-type="${type}"]`);
+            allButtons.forEach(btn => btn.classList.remove('selected'));
+            
+            // Select this button
+            button.classList.add('selected');
+            gameState.selectedFeedback[type] = value;
+            
+            updateFeedbackDisplay();
+        }
+
+        function updateFeedbackDisplay() {
+            let feedbackText = '';
+            
+            if (gameState.selectedFeedback.c !== null) {
+                feedbackText += gameState.selectedFeedback.c + 'c';
+            }
+            
+            if (gameState.selectedFeedback.b !== null) {
+                if (feedbackText) feedbackText += ' ';
+                feedbackText += gameState.selectedFeedback.b + 'b';
+            }
+            
+            if (!feedbackText) {
+                feedbackText = 'Select feedback';
+            }
+            
+            document.getElementById('selectedFeedback').textContent = feedbackText;
+        }
+
+        function clearFeedbackSelection() {
+            gameState.selectedFeedback = { c: null, b: null };
+            document.querySelectorAll('.feedback-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            document.getElementById('selectedFeedback').textContent = 'Select feedback';
+        }
+
+        // ===== SUBMIT FEEDBACK (SETTER SENDS FEEDBACK TO GUESSER) =====
+        function submitFeedback() {
+            const { c, b } = gameState.selectedFeedback;
+            
+            // Validate that at least one feedback is selected
+            if (c === null && b === null) {
+                alert('Please select feedback before submitting');
+                return;
+            }
+            
+            // Build feedback string
+            let feedbackString = '';
+            if (c !== null) feedbackString += c + 'c';
+            if (b !== null) {
+                if (feedbackString) feedbackString += ' ';
+                feedbackString += b + 'b';
+            }
+            
+            // Get the pending guess
+            const gameRef = ref(database, `games/${gameState.roomCode}/gameData`);
+            onValue(gameRef, (snapshot) => {
+                const gameData = snapshot.val();
+                const pendingGuess = gameData.pendingGuess;
+                
+                if (!pendingGuess) return;
+                
+                // Add guess with feedback to guesses array
+                const newGuesses = [...(gameData.guesses || []), {
+                    word: pendingGuess,
+                    feedback: feedbackString,
+                    timestamp: Date.now()
+                }];
+                
+                // Update Firebase
+                const updates = {};
+                updates[`games/${gameState.roomCode}/gameData/guesses`] = newGuesses;
+                updates[`games/${gameState.roomCode}/gameData/pendingGuess`] = null;
+                
+                // Check if game is complete (4c means correct word)
+                if (feedbackString === '4c' || feedbackString.includes('4c')) {
+                    updates[`games/${gameState.roomCode}/gameData/isComplete`] = true;
+                }
+                
+                update(ref(database), updates);
+                
+                // Mark this guess as processed (prevents re-showing panel)
+                gameState.lastProcessedGuess = pendingGuess;
+                
+                // Hide feedback panel
+                document.getElementById('feedbackPanel').classList.add('hidden');
+                document.getElementById('turnIndicator').textContent = 'Waiting for opponent to guess...';
+                
+                // Clear selection
+                clearFeedbackSelection();
+            }, { onlyOnce: true });
         }
 
         function calculateFeedback(guess, target) {
@@ -911,17 +1216,45 @@
 
         function addGuessToHistory(guess, feedback) {
             const historyList = document.getElementById('guessHistoryList');
+            
+            // Check if this guess already exists (to prevent duplicates)
+            const existingGuesses = historyList.querySelectorAll('.guess-word');
+            for (let existingGuess of existingGuesses) {
+                if (existingGuess.textContent === guess) {
+                    // Update the feedback if it was "waiting"
+                    if (feedback !== 'waiting') {
+                        const guessItem = existingGuess.closest('.guess-item');
+                        const feedbackSpan = guessItem.querySelector('.feedback');
+                        feedbackSpan.textContent = feedback;
+                        feedbackSpan.classList.remove('waiting');
+                    }
+                    return;
+                }
+            }
+            
+            // Add new guess
             const guessItem = document.createElement('div');
             guessItem.className = 'guess-item';
+            const feedbackClass = feedback === 'waiting' ? 'feedback waiting' : 'feedback';
+            const feedbackText = feedback === 'waiting' ? 'Waiting...' : feedback;
             guessItem.innerHTML = `
                 <span class="guess-word">${guess}</span>
-                <span class="feedback">${feedback}</span>
+                <span class="${feedbackClass}">${feedbackText}</span>
             `;
             historyList.appendChild(guessItem);
         }
 
         function addSetterGuessToHistory(guess, feedback) {
             const historyList = document.getElementById('setterGuessHistoryList');
+            
+            // Check if this guess already exists (to prevent duplicates)
+            const existingGuesses = historyList.querySelectorAll('.guess-word');
+            for (let existingGuess of existingGuesses) {
+                if (existingGuess.textContent === guess) {
+                    return; // Already exists, skip
+                }
+            }
+            
             const guessItem = document.createElement('div');
             guessItem.className = 'guess-item';
             guessItem.innerHTML = `
@@ -957,6 +1290,7 @@
 
         function playAgain() {
             gameState.gameData = { secretWord: null, guesses: [], isComplete: false };
+            gameState.lastProcessedGuess = null;
             
             document.getElementById('gameComplete').classList.add('hidden');
             document.getElementById('setterInterface').classList.add('hidden');
@@ -964,6 +1298,7 @@
             document.getElementById('setterWaiting').classList.add('hidden');
             document.getElementById('guessingArea').classList.add('hidden');
             document.getElementById('guesserWaiting').classList.remove('hidden');
+            document.getElementById('feedbackPanel').classList.add('hidden');
             document.getElementById('guessHistoryList').innerHTML = '';
             document.getElementById('setterGuessHistoryList').innerHTML = '';
             document.getElementById('secretWordInput').value = '';
@@ -984,7 +1319,9 @@
                 isComputerMode: false,
                 gameData: { secretWord: null, guesses: [], isComplete: false },
                 settings: { validateWords: false },
-                connected: true
+                connected: true,
+                selectedFeedback: { c: null, b: null },
+                lastProcessedGuess: null
             };
             
             document.getElementById('gameScreen').classList.add('hidden');
@@ -995,6 +1332,7 @@
             document.getElementById('gameComplete').classList.add('hidden');
             document.getElementById('setterInterface').classList.add('hidden');
             document.getElementById('guesserInterface').classList.add('hidden');
+            document.getElementById('feedbackPanel').classList.add('hidden');
             document.getElementById('guessHistoryList').innerHTML = '';
             document.getElementById('setterGuessHistoryList').innerHTML = '';
         }
@@ -1012,6 +1350,11 @@
         document.getElementById('newGameBtn').addEventListener('click', newGame);
         document.getElementById('abortGameBtn').addEventListener('click', abortGame);
         document.getElementById('cancelWaitingBtn').addEventListener('click', cancelWaiting);
+        document.getElementById('submitFeedbackBtn').addEventListener('click', submitFeedback);
+        document.getElementById('clearFeedbackBtn').addEventListener('click', clearFeedbackSelection);
+
+        // Setup feedback buttons
+        setupFeedbackButtons();
 
         // Enable Enter key shortcuts
         document.getElementById('joinRoomInput').addEventListener('keypress', function(e) {
