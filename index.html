@@ -3,17 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WordCode</title>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3GK5B7WWPY"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-
-        gtag('config', 'G-3GK5B7WWPY');
-    </script>
-
+    <title>WordCode - Multiplayer</title>
     <style>
         * {
             margin: 0;
@@ -35,270 +25,131 @@
             background: white;
             border-radius: 20px;
             box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            max-width: 1200px;
+            max-width: 800px;
             width: 100%;
-            display: flex;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .game-section {
-            flex: 1;
             padding: 40px;
-            min-height: 600px;
-        }
-
-        .instructions-section {
-            background: #f8f9fa;
-            padding: 40px;
-            border-left: 1px solid #e0e0e0;
-            max-width: 400px;
-        }
-
-        .header-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 30px;
+            text-align: center;
         }
 
         h1 {
             color: #333;
-            font-size: 2em;
+            font-size: 2.5em;
+            margin-bottom: 30px;
         }
 
-        h2 {
-            color: #555;
-            margin-bottom: 20px;
-            font-size: 1.5em;
+        .game-setup {
+            margin-bottom: 30px;
         }
 
-        .reset-btn {
-            background: #dc3545;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 8px;
-            font-size: 14px;
-            cursor: pointer;
-            transition: background 0.3s;
-        }
-
-        .reset-btn:hover {
-            background: #c82333;
-        }
-
-        .feedback-btn {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: #28a745;
-            color: white;
-            border: none;
-            padding: 15px 20px;
-            border-radius: 50px;
-            font-size: 16px;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
-            transition: all 0.3s;
-            z-index: 1000;
-        }
-
-        .feedback-btn:hover {
-            background: #218838;
-            transform: translateY(-2px);
-        }
-
-        .feedback-modal {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.7);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 1001;
-        }
-
-        .feedback-content {
-            background: white;
+        .room-section {
+            background: #f8f9fa;
             padding: 30px;
             border-radius: 15px;
-            max-width: 500px;
-            width: 90%;
-            max-height: 80vh;
-            overflow-y: auto;
-        }
-
-        .feedback-form {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .feedback-form textarea {
-            min-height: 120px;
-            padding: 12px;
-            border: 2px solid #ddd;
-            border-radius: 8px;
-            font-family: inherit;
-            resize: vertical;
-        }
-
-        .feedback-form select,
-        .feedback-form input {
-            padding: 12px;
-            border: 2px solid #ddd;
-            border-radius: 8px;
-            font-family: inherit;
-        }
-
-        .rating-stars {
-            display: flex;
-            gap: 5px;
-            justify-content: center;
-            margin: 10px 0;
-        }
-
-        .star {
-            font-size: 30px;
-            color: #ddd;
-            cursor: pointer;
-            transition: color 0.2s;
-        }
-
-        .star:hover,
-        .star.active {
-            color: #ffc107;
-        }
-
-        .game-mode-selector {
-            margin-bottom: 30px;
-        }
-
-        .mode-buttons {
-            display: flex;
-            gap: 10px;
-            margin-top: 10px;
-        }
-
-        .mode-btn {
-            flex: 1;
-            padding: 12px;
-            border: 2px solid #667eea;
-            background: white;
-            color: #667eea;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 16px;
-            transition: all 0.3s;
-        }
-
-        .mode-btn:hover {
-            background: #667eea;
-            color: white;
-        }
-
-        .mode-btn.active {
-            background: #667eea;
-            color: white;
-        }
-
-        .computer-btn {
-            width: 100%;
-            padding: 12px;
-            border: none;
-            background: #764ba2;
-            color: white;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 16px;
-            margin-top: 15px;
-            transition: background 0.3s;
-        }
-
-        .computer-btn:hover {
-            background: #5a3d7a;
-        }
-
-        .word-setter {
-            background: #f0f4ff;
-            padding: 20px;
-            border-radius: 10px;
-            margin-bottom: 30px;
-        }
-
-        .word-input {
-            width: 100%;
-            padding: 12px;
-            font-size: 18px;
-            border: 2px solid #ddd;
-            border-radius: 8px;
-            margin-top: 10px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        .word-input:focus {
-            outline: none;
-            border-color: #667eea;
+            margin-bottom: 20px;
         }
 
         .btn {
             background: #667eea;
             color: white;
             border: none;
-            padding: 12px 24px;
-            border-radius: 8px;
-            font-size: 16px;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 18px;
             cursor: pointer;
-            margin-top: 10px;
+            margin: 10px;
             transition: background 0.3s;
+            min-width: 200px;
         }
 
         .btn:hover {
             background: #5a67d8;
         }
 
-        .btn:disabled {
-            background: #ccc;
-            cursor: not-allowed;
+        .btn.secondary {
+            background: #764ba2;
         }
 
-        .btn-secondary {
-            background: #6c757d;
-            margin-left: 10px;
+        .btn.secondary:hover {
+            background: #5a3d7a;
         }
 
-        .btn-secondary:hover {
-            background: #545b62;
+        .room-code {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+            background: #e8f2ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            letter-spacing: 3px;
         }
 
-        .game-area {
+        .room-input {
+            padding: 15px;
+            font-size: 18px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            margin: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+            min-width: 200px;
+        }
+
+        .room-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .status-message {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 18px;
+        }
+
+        .player-info {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+
+        .player-card {
+            background: #f0f4ff;
+            padding: 20px;
+            border-radius: 10px;
+            flex: 1;
+            margin: 0 10px;
+        }
+
+        .player-card.active {
+            background: #e8f5e9;
+            border: 2px solid #4caf50;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .game-interface {
+            text-align: left;
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
             margin-top: 20px;
         }
 
-        .guess-input-area {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-
-        .guess-input {
-            flex: 1;
-            padding: 12px;
+        .word-input {
+            width: 100%;
+            padding: 15px;
             font-size: 18px;
             border: 2px solid #ddd;
             border-radius: 8px;
+            margin: 10px 0;
             text-transform: uppercase;
             letter-spacing: 2px;
-        }
-
-        .guess-input:focus {
-            outline: none;
-            border-color: #667eea;
         }
 
         .guess-history {
@@ -310,7 +161,7 @@
             justify-content: space-between;
             align-items: center;
             padding: 12px;
-            background: #f8f9fa;
+            background: white;
             border-radius: 8px;
             margin-bottom: 10px;
             font-size: 18px;
@@ -330,6 +181,16 @@
             font-weight: 500;
         }
 
+        .turn-indicator {
+            background: #fff3cd;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
         .success-message {
             background: #4caf50;
             color: white;
@@ -340,573 +201,478 @@
             font-size: 1.2em;
         }
 
-        .error-message {
-            color: #f44336;
-            margin-top: 10px;
+        .connection-status {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            border-radius: 20px;
             font-size: 14px;
-        }
-
-        .status-message {
-            background: #fff3cd;
-            border: 1px solid #ffc107;
-            color: #856404;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-        }
-
-        .computer-status {
-            background: #d1ecf1;
-            border: 1px solid #0c5460;
-            color: #0c5460;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-        }
-
-        .instructions {
-            line-height: 1.6;
-            color: #666;
-        }
-
-        .instructions h3 {
-            color: #333;
-            margin-top: 20px;
-            margin-bottom: 10px;
-        }
-
-        .instructions ul {
-            margin-left: 20px;
-            margin-bottom: 15px;
-        }
-
-        .instructions li {
-            margin-bottom: 8px;
-        }
-
-        .example-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 10px;
-        }
-
-        .example-table th,
-        .example-table td {
-            padding: 10px;
-            text-align: left;
-            border-bottom: 1px solid #ddd;
-        }
-
-        .example-table th {
-            background: #f0f4ff;
-            font-weight: 600;
-        }
-
-        .example-table td:first-child {
-            font-weight: bold;
-            letter-spacing: 1px;
-        }
-
-        .hidden {
-            display: none;
-        }
-
-        .turn-indicator {
-            background: #e8f5e9;
-            color: #2e7d32;
-            padding: 10px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            text-align: center;
             font-weight: 500;
         }
 
-        .feedback-summary {
-            background: #e8f5e9;
-            border: 1px solid #4caf50;
-            color: #2e7d32;
-            padding: 15px;
-            border-radius: 8px;
-            margin: 20px 0;
-            text-align: center;
+        .connected {
+            background: #4caf50;
+            color: white;
+        }
+
+        .disconnected {
+            background: #f44336;
+            color: white;
         }
 
         @media (max-width: 768px) {
             .container {
+                padding: 20px;
+            }
+            
+            .player-info {
                 flex-direction: column;
             }
             
-            .instructions-section {
-                max-width: 100%;
-                border-left: none;
-                border-top: 1px solid #e0e0e0;
-            }
-            
-            .game-section {
-                padding: 20px;
-            }
-            
-            .instructions-section {
-                padding: 20px;
-            }
-
-            .feedback-content {
-                margin: 20px;
-                width: calc(100% - 40px);
+            .player-card {
+                margin: 10px 0;
             }
         }
     </style>
 </head>
 <body>
+    <div class="connection-status connected">🟢 Connected</div>
+    
     <div class="container">
-        <div class="game-section">
-            <div class="header-row">
-                 <img src="logo.png" alt="WordCode Logo" style="height:100px; margin-right:15px;">
-                <h1>🎯 WordCode</h1>
-                <button class="reset-btn" onclick="resetGame()">Reset Game</button>
+        <h1>🎯 WordCode Multiplayer</h1>
+        
+        <!-- Initial Setup Screen -->
+        <div id="setupScreen" class="game-setup">
+            <div class="room-section">
+                <h2>Start a New Game</h2>
+                
+                <!-- Game Settings -->
+                <div style="background: #f0f4ff; padding: 20px; border-radius: 10px; margin-bottom: 20px; text-align: left;">
+                    <h3 style="margin-bottom: 15px; font-size: 1.1em;">Game Settings</h3>
+                    <label style="display: block; margin-bottom: 10px; cursor: pointer;">
+                        <input type="checkbox" id="validateWords" checked style="margin-right: 8px;">
+                        <strong>Validate words</strong> - Only allow real English words
+                    </label>
+                    <p style="font-size: 14px; color: #666; margin-left: 28px;">
+                        Turn off for more flexibility (slang, names, etc.)
+                    </p>
+                </div>
+                
+                <button class="btn" onclick="createGame()">Create Game Room</button>
+                <p style="margin: 20px 0; color: #666;">OR</p>
+                <input type="text" id="joinRoomInput" class="room-input" placeholder="ROOM-CODE" maxlength="8">
+                <br>
+                <button class="btn secondary" onclick="joinGame()">Join Game Room</button>
+            </div>
+        </div>
+
+        <!-- Waiting for Players Screen -->
+        <div id="waitingScreen" class="hidden">
+            <div class="room-section">
+                <h2>Game Room</h2>
+                <div class="room-code" id="displayRoomCode">ROOM-1234</div>
+                <p>Share this code with your friend to join the game!</p>
+                
+                <div class="player-info">
+                    <div class="player-card" id="player1Card">
+                        <h3>Player 1</h3>
+                        <p id="player1Status">Waiting...</p>
+                    </div>
+                    <div class="player-card" id="player2Card">
+                        <h3>Player 2</h3>
+                        <p id="player2Status">Waiting...</p>
+                    </div>
+                </div>
+                
+                <div id="roleSelection" class="hidden">
+                    <h3>Choose Your Role</h3>
+                    <button class="btn" onclick="selectRole('setter')">Word Setter</button>
+                    <button class="btn" onclick="selectRole('guesser')">Guesser</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Interface -->
+        <div id="gameScreen" class="hidden">
+            <div class="turn-indicator" id="turnIndicator">
+                Waiting for game to start...
             </div>
             
-            <div class="game-mode-selector">
-                <label>Select Player Role:</label>
-                <div class="mode-buttons">
-                    <button class="mode-btn" onclick="selectMode('setter', this)">Word Setter</button>
-                    <button class="mode-btn" onclick="selectMode('guesser', this)">Guesser</button>
-                </div>
-                <button class="computer-btn" onclick="playWithComputer()">🤖 Play vs Computer</button>
-            </div>
-
-            <div id="setterView" class="hidden">
-                <div class="turn-indicator">You are the Word Setter</div>
+            <!-- Word Setter Interface -->
+            <div id="setterInterface" class="game-interface hidden">
+                <h3>Set Your Secret Word</h3>
+                <p>Enter a 4-letter word for your opponent to guess:</p>
+                <input type="text" id="secretWordInput" class="word-input" maxlength="4" placeholder="TYPE">
+                <button class="btn" onclick="setSecretWord()">Set Word</button>
+                <div id="setterError" style="color: red; margin-top: 10px;"></div>
                 
-                <div class="word-setter" id="wordSetterSection">
-                    <h3>Set Your Secret Word</h3>
-                    <p>Enter a 4-letter word for the other player to guess:</p>
-                    <input type="text" id="secretWord" class="word-input" maxlength="4" placeholder="TYPE">
-                    <button class="btn" onclick="setWord()">Set Word</button>
-                    <div id="setterError" class="error-message"></div>
-                </div>
-
-                <div id="waitingForGuesses" class="hidden">
+                <div id="setterWaiting" class="hidden">
                     <div class="status-message">
-                        Word set successfully! Now the guesser will try to figure it out.
-                        <br><br>
-                        <strong>Your word: <span id="displaySecretWord"></span></strong>
-                        <br><br>
-                        <button class="btn" onclick="resetGame()">Start New Game</button>
-                    </div>
-                    
-                    <div class="game-area">
-                        <h3>Provide Feedback for Guesses</h3>
-                        <p style="color: #666; margin-bottom: 15px;">When the guesser makes a guess, tell them the feedback using the notation below:</p>
-                        <div id="setterGuessHistory" class="guess-history"></div>
+                        Word set! Your opponent is now guessing...
+                        <br><strong>Your word: <span id="displaySecretWord"></span></strong>
                     </div>
                 </div>
             </div>
 
-            <div id="guesserView" class="hidden">
-                <div class="turn-indicator">You are the Guesser</div>
+            <!-- Guesser Interface -->
+            <div id="guesserInterface" class="game-interface hidden">
+                <div id="guesserWaiting" class="status-message">
+                    Waiting for your opponent to set a word...
+                </div>
                 
-                <div id="computerModeMessage" class="computer-status hidden">
-                    🤖 The computer has selected a word. Start guessing!
-                </div>
-
-                <div id="waitingForWord" class="hidden">
-                    <div class="status-message">
-                        Waiting for the word setter to choose a word...
-                    </div>
-                </div>
-
                 <div id="guessingArea" class="hidden">
-                    <div class="game-area">
-                        <h3>Make Your Guess</h3>
-                        <div class="guess-input-area">
-                            <input type="text" id="guessInput" class="guess-input" maxlength="4" placeholder="GUESS">
-                            <button class="btn" onclick="makeGuess()">Guess</button>
-                        </div>
-                        <div id="guessError" class="error-message"></div>
-                        
-                        <div class="guess-history">
-                            <h3>Your Guesses</h3>
-                            <div id="guesserGuessHistory"></div>
-                        </div>
+                    <h3>Make Your Guess</h3>
+                    <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                        <input type="text" id="guessInput" class="word-input" maxlength="4" placeholder="GUESS" style="flex: 1;">
+                        <button class="btn" onclick="makeGuess()">Guess</button>
                     </div>
+                    <div id="guessError" style="color: red; margin-bottom: 10px;"></div>
                 </div>
 
-                <div id="successMessage" class="success-message hidden">
-                    🎉 Congratulations! You found the word!
-                    <br>The word was: <span id="foundWord"></span>
-                    <br>Total guesses: <span id="totalGuesses"></span>
-                    <br><br>
-                    <button class="btn" onclick="resetGame()">New Game</button>
+                <div class="guess-history">
+                    <h3>Guess History</h3>
+                    <div id="guessHistoryList"></div>
                 </div>
             </div>
-        </div>
 
-        <div class="instructions-section">
-            <h2>How to Play</h2>
-            <div class="instructions">
-                <h3>Game Rules</h3>
-                <ul>
-                    <li><strong>2 Players:</strong> One sets a word, one guesses</li>
-                    <li><strong>Word Length:</strong> Exactly 4 letters</li>
-                    <li><strong>Objective:</strong> Guess the word with fewest attempts</li>
-                </ul>
-
-                <h3>Feedback System</h3>
-                <ul>
-                    <li><strong>Xc</strong> = X letters correct & in right position</li>
-                    <li><strong>Xb</strong> = X letters correct but wrong position</li>
-                    <li>Example: "2c 1b" means 2 letters are perfectly placed, 1 is in the word but wrong spot</li>
-                </ul>
-
-                <h3>Example Game</h3>
-                <p><strong>Secret Word: BEST</strong></p>
-                <table class="example-table">
-                    <thead>
-                        <tr>
-                            <th>Guess</th>
-                            <th>Feedback</th>
-                            <th>Meaning</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>PEST</td>
-                            <td>3c</td>
-                            <td>E, S, T correct positions</td>
-                        </tr>
-                        <tr>
-                            <td>FIST</td>
-                            <td>2c</td>
-                            <td>S, T correct positions</td>
-                        </tr>
-                        <tr>
-                            <td>STOP</td>
-                            <td>2b</td>
-                            <td>S, T in word but wrong spots</td>
-                        </tr>
-                    </tbody>
-                </table>
-
-                <h3>Strategy Tips</h3>
-                <ul>
-                    <li>Start with common vowels (A, E, I, O)</li>
-                    <li>Use feedback to eliminate letters</li>
-                    <li>Track which positions are confirmed</li>
-                    <li>Consider letter frequency in English</li>
-                </ul>
+            <!-- Game Complete -->
+            <div id="gameComplete" class="success-message hidden">
+                🎉 Game Complete!
+                <br>The word was: <span id="finalWord"></span>
+                <br>Total guesses: <span id="totalGuesses"></span>
+                <br><br>
+                <button class="btn" onclick="playAgain()">Play Again</button>
+                <button class="btn secondary" onclick="newGame()">New Game</button>
             </div>
         </div>
     </div>
 
-    <!-- Feedback Button -->
-    <button class="feedback-btn" onclick="openFeedback()">💬 Feedback</button>
+    <script type="module">
+        // Firebase imports (from CDN - works with GitHub Pages)
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js';
+        import { getDatabase, ref, set, onValue, push, update, onDisconnect } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js';
 
-    <!-- Feedback Modal -->
-    <div id="feedbackModal" class="feedback-modal hidden">
-        <div class="feedback-content">
-            <h2>Share Your Feedback</h2>
-            <p>Help us improve WordCode! Your feedback is valuable.</p>
-            
-            <div class="feedback-form">
-                <label>Overall Rating:</label>
-                <div class="rating-stars" id="ratingStars">
-                    <span class="star" data-rating="1">⭐</span>
-                    <span class="star" data-rating="2">⭐</span>
-                    <span class="star" data-rating="3">⭐</span>
-                    <span class="star" data-rating="4">⭐</span>
-                    <span class="star" data-rating="5">⭐</span>
-                </div>
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBGRB3L-EVw1SpdZ4AsQhlu6KeYpe5jjFo",
+            authDomain: "wordcode-ba34e.firebaseapp.com",
+            databaseURL: "https://wordcode-ba34e-default-rtdb.firebaseio.com",
+            projectId: "wordcode-ba34e",
+            storageBucket: "wordcode-ba34e.firebasestorage.app",
+            messagingSenderId: "21954712353",
+            appId: "1:21954712353:web:cea1c57614d62b9c80a460",
+            measurementId: "G-LFK84GH9DS"
+        };
 
-                <label>Feedback Category:</label>
-                <select id="feedbackCategory">
-                    <option value="general">General Feedback</option>
-                    <option value="bug">Bug Report</option>
-                    <option value="feature">Feature Request</option>
-                    <option value="ui">User Interface</option>
-                    <option value="gameplay">Gameplay</option>
-                </select>
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
 
-                <label>Your Name (optional):</label>
-                <input type="text" id="feedbackName" placeholder="Enter your name">
-
-                <label>Your Feedback:</label>
-                <textarea id="feedbackText" placeholder="Tell us what you think about the game, what you liked, what could be improved, or any bugs you encountered..."></textarea>
-
-                <div style="display: flex; gap: 10px; margin-top: 20px;">
-                    <button class="btn" onclick="submitFeedback()">Submit Feedback</button>
-                    <button class="btn btn-secondary" onclick="closeFeedback()">Cancel</button>
-                </div>
-            </div>
-
-            <div id="feedbackSuccess" class="feedback-summary hidden">
-                <h3>Thank you for your feedback! 🎉</h3>
-                <p>Your input helps us make WordCode better for everyone.</p>
-                <button class="btn" onclick="closeFeedback()" style="margin-top: 15px;">Close</button>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        // Word list from the JSON file
+        // Valid words list (subset for demo)
         const validWords = [
-            "ABLE", "ACID", "AFAR", "ALSO", "AREA", "ARMY", "AUTO", "AVID", "AWAY", 
-            "ACHE", "AGED", "AIDE", "AIRY", "ALTO", "AMEN", "ANTE", "ARCH", "ATOM", "AUNT",
-
-            "BACK", "BALD", "BALL", "BAND", "BARK", "BATH", "BEAM", "BEAN", "BEAR", "BEAT", "BEEF", "BEEN", "BEEP", "BEER", "BELL", "BENT", "BEST", "BIKE", "BILL", "BIND", "BIRD", "BITE", "BLOW", "BLUE", "BOAT", "BODY", "BOLD", "BOMB", "BONE", "BOOK", "BOOM", "BOOT", "BORE", "BOTH", "BOWL", "BOYS", "BULK", "BULL", "BURN", "BUSY", "BUYS",
-            "BARN", "BASE", "BASH", "BASS", "BAYS", "BEAD", "BELL", "BENT", "BOSS", "BOUT",
-
-            "CAGE", "CAKE", "CALL", "CALM", "CAME", "CAMP", "CARD", "CARE", "CARS", "CASH", "CAST", "CATS", "CAVE", "CELL", "CENT", "CHAT", "CHEF", "CHIN", "CHIP", "CITY", "CLAM", "CLAP", "CLAY", "CLIP", "CLUB", "COAT", "CODE", "COIN", "COLD", "COME", "CONE", "COOK", "COOL", "COPY", "CORD", "CORN", "COST", "COZY", "CREW", "CROP", "CROW", "CURE", "CUTE",
-            "CALF", "CANE", "CAST", "CHAR", "CHOP", "CLAW", "COIL", "COLA", "COLT", "CRAB",
-
-            "DARE", "DARK", "DASH", "DATA", "DATE", "DAWN", "DAYS", "DEAL", "DEAR", "DEBT", "DECK", "DEEP", "DEER", "DESK", "DICE", "DIET", "DIRT", "DISH", "DIVE", "DOCK", "DOGS", "DONE", "DOOR", "DOVE", "DOWN", "DRAW", "DREW", "DROP", "DRUM", "DUCK", "DULL", "DUST", "DUTY",
-            "DAIS", "DAMP", "DARN", "DEAF", "DEED", "DEEM", "DENY", "DIAL", "DIME", "DINE",
-
-            "EACH", "EARN", "EARS", "EASY", "ECHO", "EDGE", "EGGS", "ELSE", "EVEN", "EVER", "EVIL", "EXAM", "EXIT", "EYES",
-            "EASE", "EDIT", "ELMS", "EMIT", "ENVY", "EPIC", "ERAS", "ETCH", "EURO", "EYED",
-
-            "FACE", "FACT", "FAIL", "FAIR", "FALL", "FAME", "FARM", "FAST", "FATE", "FEAR", "FEAT", "FEED", "FEEL", "FEET", "FELL", "FELT", "FERN", "FILE", "FILL", "FILM", "FIND", "FINE", "FIRE", "FIRM", "FISH", "FIST", "FITS", "FIVE", "FLAG", "FLAP", "FLAT", "FLEA", "FLEW", "FLIP", "FLOW", "FOLK", "FOOD", "FOOL", "FOOT", "FORD", "FORK", "FORM", "FORT", "FOUR", "FREE", "FROM", "FUEL", "FULL", "FUND", "FURY",
-            "FADE", "FANG", "FARM", "FATE", "FINE", "FLUX", "FOAM", "FOIL", "FOND", "FORK",
-
-            "GAIN", "GAME", "GATE", "GAVE", "GEAR", "GIFT", "GIRL", "GIVE", "GLAD", "GLOW", "GOAL", "GOAT", "GODS", "GOES", "GOLD", "GOLF", "GONE", "GOOD", "GRAB", "GRAY", "GREW", "GRID", "GRIN", "GROW", "GULF", "GUNS", "GUYS",
-            "GALE", "GANG", "GASP", "GAZE", "GENE", "GEMS", "GIST", "GLUE", "GOON", "GRIP",
-
-            "HAIR", "HALF", "HALL", "HAND", "HANG", "HARD", "HARM", "HASH", "HATE", "HAVE", "HEAD", "HEAL", "HEAR", "HEAT", "HEEL", "HEIR", "HELD", "HELL", "HELP", "HERO", "HIDE", "HIGH", "HILL", "HINT", "HIRE", "HITS", "HOLD", "HOLE", "HOLY", "HOME", "HOOD", "HOOK", "HOPE", "HORN", "HOST", "HOUR", "HUGE", "HULK", "HUNG", "HUNT", "HURT", "HUSH", "HYMN", "HYPE", 
-            "HAIL", "HAZE", "HEAP", "HEED", "HERB", "HIVE", "HOAX", "HOGS", "HOOT", "HUES",
-
-            "ICON", "IDEA", "IDLE", "INCH", "INTO", "IRON", "ISLE",
-            "ICED", "ITEM", "IMPS", "INFO", "INNS", "IONS", "ITCH", "IVY", "IDOL", "IMAG",
-
-            "JAIL", "JANE", "JOKE", "JULY", "JUMP", "JUNE", "JURY", "JUST",
-            "JADE", "JAZZ", "JEAN", "JEEP", "JEST", "JIGS", "JOIN", "JOLT", "JOWL", "JUNK",
-
-            "KEEP", "KEPT", "KEYS", "KICK", "KIDS", "KILL", "KIND", "KING", "KISS", "KITE", "KNEE", "KNEW", "KNOW",
-            "KEEN", "KERN", "KILO", "KISS", "KNIT", "KOAL", "KNOT", "KNOB", "KUDO", "KYTE",
-
-            "LACE", "LACK", "LADY", "LAID", "LAKE", "LAMP", "LAND", "LANE", "LAST", "LATE", "LAWN", "LAZY", "LEAD", "LEAF", "LEAN", "LEAP", "LEFT", "LEGS", "LEND", "LENS", "LESS", "LIED", "LIES", "LIFE", "LIFT", "LIKE", "LINE", "LINK", "LION", "LIPS", "LIST", "LIVE", "LOAN", "LOCK", "LONG", "LOOK", "LOOP", "LORD", "LOSE", "LOST", "LOTS", "LOUD", "LOVE", "LUCK", "LUNG",
-            "LAMB", "LARD", "LASH", "LEAK", "LEAP", "LICE", "LILT", "LIME", "LINT", "LOAF",
-
-            "MADE", "MAID", "MAIL", "MAIN", "MAKE", "MALE", "MALL", "MANY", "MAPS", "MARK", "MARS", "MASK", "MASS", "MAST", "MATH", "MEAL", "MEAN", "MEAT", "MEET", "MELT", "MENU", "MESS", "MICE", "MILD", "MILE", "MILK", "MIND", "MINE", "MINT", "MISS", "MIST", "MODE", "MOLD", "MOLE", "MOON", "MORE", "MOST", "MOVE", "MUCH", "MUST", "MYTH",
-            "MACE", "MAGI", "MAIL", "MALT", "MANY", "MASH", "MAZE", "MEGA", "MESH", "MOAT", "MEND", "MERE", 
-
-            "NAIL", "NAME", "NAVY", "NEAR", "NECK", "NEED", "NEST", "NEWS", "NEXT", "NICE", "NINE", "NODE", "NONE", "NOON", "NOSE", "NOTE", "NOUN",
-            "NAIL", "NAIVE", "NAPE", "NEAT", "NEON", "NICK", "NOVA", "NUDE", "NULL", "NUMB",
-
-            "OATH", "ODDS", "OILY", "OKAY", "ONCE", "ONLY", "ONTO", "OPEN", "ORAL", "OVEN", "OVER", "OWES", "OWNS",
-            "OARS", "OBEY", "OGLE", "OMEN", "OPAL", "OPUS", "ORCA", "OTTO", "OUCH", "OURS",
-
-            "PACE", "PACK", "PAGE", "PAID", "PAIN", "PAIR", "PALE", "PALM", "PARK", "PART", "PASS", "PAST", "PATH", "PEAK", "PEAR", "PEEK", "PEEL", "PETS", "PICK", "PILE", "PILL", "PINE", "PINK", "PIPE", "PLAN", "PLAY", "PLOT", "PLUG", "PLUS", "POEM", "POET", "POLE", "POLL", "POND", "POOL", "POOR", "PORT", "POST", "POUR", "PRAY", "PULL", "PUMP", "PURE", "PUSH",
-            "PACT", "PANG", "PARK", "PAVE", "PEGS", "PENS", "PINT", "PITY", "PLUM", "POPS",
-
-            "QUIT", "QUIZ",
-            "QUAD", "QUAY", "QUIP", "QUOT",
-
-            "RACE", "RAIN", "RANK", "RARE", "RATE", "READ", "REAL", "REAR", "RELY", "RENT", "REST", "RICE", "RICH", "RIDE", "RING", "RISE", "RISK", "ROAD", "ROCK", "ROLE", "ROLL", "ROOF", "ROOM", "ROOT", "ROPE", "ROSE", "RUDE", "RULE", "RUNS", "RUSH", "RUST",
-            "RAGE", "RAIL", "RAMP", "RAYS", "REED", "REEL", "RIOT", "ROAM", "ROAR", "RUBY",
-
-            "SAFE", "SAID", "SAIL", "SAKE", "SALE", "SALT", "SAME", "SAND", "SAVE", "SAYS", "SCAN", "SCAR", "SEAL", "SEAT", "SEED", "SEEK", "SEEM", "SEEN", "SELL", "SEND", "SENT", "SHIP", "SHIT", "SHOE", "SHOP", "SHOT", "SHOW", "SHUT", "SICK", "SIDE", "SIGN", "SILK", "SING", "SINK", "SIZE", "SKIN", "SKIP", "SLIP", "SLOW", "SNAP", "SNOW", "SOAP", "SOCK", "SOFT", "SOIL", "SOLD", "SOLE", "SOME", "SONG", "SOON", "SORT", "SOUL", "SOUP", "SOUR", "SPAM", "SPIN", "SPOT", "STAR", "STAY", "STEM", "STEP", "STEW", "STIR", "STOP", "SUCH", "SUIT", "SURE", "SURF", "SWAP", "SWIM",
-            "SAGE", "SALT", "SAND", "SASH", "SEWS", "SHED", "SHIN", "SLAB", "SLAM", "SNUG",
-
-            "TAIL", "TAKE", "TALE", "TALK", "TALL", "TANK", "TAPE", "TASK", "TAXI", "TEAM", "TEAR", "TELL", "TEND", "TENT", "TEST", "TEXT", "THAN", "THAT", "THEM", "THEN", "THEY", "THIN", "THIS", "THUS", "TICK", "TIDE", "TIED", "TIES", "TILE", "TIME", "TINY", "TIPS", "TIRE", "TOAD", "TOLD", "TONE", "TOOK", "TOOL", "TOPS", "TORN", "TOUR", "TOWN", "TOYS", "TREE", "TRIM", "TRIP", "TRUE", "TUBE", "TUNE", "TURN", "TWIN", "TYPE",
-            "TABY", "TACK", "TALE", "TARN", "TASK", "TEAL", "TEEN", "TIER", "TILT", "TOES",
-
-            "UNIT", "UPON", "USED", "USER", "USES",
-            "ULNA", "UNDO", "UNIT", "URGE", "URNS",
-
-            "VAST", "VERY", "VIEW", "VINE", "VOTE",
-            "VAIN", "VALE", "VARY", "VEIL", "VENT",
-
-            "WAGE", "WAIT", "WAKE", "WALK", "WALL", "WANT", "WARD", "WARM", "WARN", "WARS", "WASH", "WAVE", "WAYS", "WEAK", "WEAR", "WEEK", "WELL", "WENT", "WERE", "WEST", "WHAT", "WHEN", "WHIP", "WIDE", "WIFE", "WILD", "WILL", "WIND", "WINE", "WING", "WINS", "WIRE", "WISE", "WISH", "WITH", "WOKE", "WOLF", "WOOD", "WOOL", "WORD", "WORE", "WORK", "WORN", 
-            "WAFT", "WALT", "WARD", "WARP", "WASH", "WATT", "WEED", "WEEP", "WELD", "WILT",
-
-            "XENO", "XMAS", "XYLO", "XRAY",
-
-            "YARD", "YAWN", "YEAR", "YOGA", "YOUR", "YULE", "YAWN", "YELL", "YOKE", "YAWL", "YOLK",
-
-            "ZERO", "ZONE", "ZINC", "ZANY", "ZEST", "ZIPS", "ZITI", "ZOOM", "ZEBU", "ZEAL",  "ZING",  "ZORI"
+            "ABLE", "BACK", "CAGE", "DARK", "EACH", "FACE", "GAME", "HAND", "IDEA", "JOKE",
+            "KEEP", "LAST", "MAKE", "NAME", "OVER", "PAGE", "QUIT", "RACE", "SAME", "TAKE",
+            "BEST", "TEST", "REST", "NEST", "WEST", "PEST", "FEST", "ZEST", "BLUE", "TRUE"
         ];
 
         // Game state
         let gameState = {
-            mode: null,
-            secretWord: null,
-            guesses: [],
-            isGameOver: false,
-            isComputerMode: false
-        };
-
-        // Feedback system
-        let feedbackData = {
-            rating: 0,
-            category: '',
-            name: '',
-            feedback: '',
-            timestamp: '',
-            gameData: null
-        };
-
-        function resetGame() {
-            // Reset game state
-            gameState = {
-                mode: null,
+            roomCode: null,
+            playerId: null,
+            playerRole: null,
+            isHost: false,
+            gameData: {
                 secretWord: null,
                 guesses: [],
-                isGameOver: false,
-                isComputerMode: false
-            };
-            
-            // Reset UI
-            document.querySelectorAll('.mode-btn').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            
-            // Hide all views
-            document.getElementById('setterView').classList.add('hidden');
-            document.getElementById('guesserView').classList.add('hidden');
-            document.getElementById('waitingForGuesses').classList.add('hidden');
-            document.getElementById('wordSetterSection').classList.remove('hidden');
-            document.getElementById('guessingArea').classList.add('hidden');
-            document.getElementById('waitingForWord').classList.remove('hidden');
-            document.getElementById('successMessage').classList.add('hidden');
-            document.getElementById('computerModeMessage').classList.add('hidden');
-            
-            // Clear histories and inputs
-            document.getElementById('guesserGuessHistory').innerHTML = '';
-            document.getElementById('setterGuessHistory').innerHTML = '';
-            document.getElementById('secretWord').value = '';
-            document.getElementById('guessInput').value = '';
-            document.getElementById('setterError').textContent = '';
-            document.getElementById('guessError').textContent = '';
+                isComplete: false,
+                winner: null
+            },
+            settings: {
+                validateWords: true  // Can be toggled by host
+            },
+            connected: true
+        };
+
+        // Simulate multiplayer functionality (in real app, use Firebase/Socket.io)
+        // Note: In production, remove mockGameRooms - Firebase handles everything
+
+        function generateRoomCode() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let result = '';
+            for (let i = 0; i < 6; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return result;
         }
 
-        function selectMode(mode, buttonElement) {
-            gameState.mode = mode;
-            gameState.isComputerMode = false;
+        function createGame() {
+            const roomCode = generateRoomCode();
+            const playerId = 'player_' + Date.now();
+            const validateWords = document.getElementById('validateWords').checked;
             
-            // Update button states
-            document.querySelectorAll('.mode-btn').forEach(btn => {
-                btn.classList.remove('active');
+            gameState.roomCode = roomCode;
+            gameState.playerId = playerId;
+            gameState.isHost = true;
+            gameState.settings.validateWords = validateWords;
+            
+            // Create game room in Firebase
+            const gameRef = ref(database, `games/${roomCode}`);
+            set(gameRef, {
+                players: {
+                    [playerId]: { 
+                        role: null, 
+                        connected: true,
+                        joinedAt: Date.now()
+                    }
+                },
+                gameData: { 
+                    secretWord: null, 
+                    guesses: [], 
+                    isComplete: false 
+                },
+                settings: {
+                    validateWords: validateWords
+                },
+                createdAt: Date.now(),
+                status: 'waiting'
             });
-            buttonElement.classList.add('active');
+
+            // Listen for changes to this game
+            listenToGameUpdates(roomCode);
             
-            // Show appropriate view
-            if (mode === 'setter') {
-                document.getElementById('setterView').classList.remove('hidden');
-                document.getElementById('guesserView').classList.add('hidden');
-                document.getElementById('wordSetterSection').classList.remove('hidden');
-                document.getElementById('waitingForGuesses').classList.add('hidden');
-            } else {
-                document.getElementById('guesserView').classList.remove('hidden');
-                document.getElementById('setterView').classList.add('hidden');
-                document.getElementById('waitingForWord').classList.remove('hidden');
-                document.getElementById('guessingArea').classList.add('hidden');
-                document.getElementById('computerModeMessage').classList.add('hidden');
+            showWaitingScreen();
+        }
+
+        function joinGame() {
+            const roomInput = document.getElementById('joinRoomInput');
+            const roomCode = roomInput.value.toUpperCase().trim();
+            
+            if (!roomCode) {
+                alert('Please enter a room code');
+                return;
+            }
+
+            const playerId = 'player_' + Date.now();
+            gameState.roomCode = roomCode;
+            gameState.playerId = playerId;
+            gameState.isHost = false;
+
+            // Check if room exists and join
+            const gameRef = ref(database, `games/${roomCode}`);
+            onValue(gameRef, (snapshot) => {
+                const gameData = snapshot.val();
+                if (!gameData) {
+                    alert('Room not found!');
+                    return;
+                }
                 
-                // For demo purposes, allow manual word setting simulation
-                // In a real two-player game, you'd wait for the setter
-                setTimeout(() => {
-                    document.getElementById('waitingForWord').classList.add('hidden');
-                    document.getElementById('guessingArea').classList.remove('hidden');
-                }, 1000);
+                const playerCount = Object.keys(gameData.players || {}).length;
+                if (playerCount >= 2) {
+                    alert('Room is full!');
+                    return;
+                }
+                
+                // Add player to game
+                const playerRef = ref(database, `games/${roomCode}/players/${playerId}`);
+                set(playerRef, {
+                    role: null,
+                    connected: true,
+                    joinedAt: Date.now()
+                });
+                
+                // Listen for game updates
+                listenToGameUpdates(roomCode);
+                showWaitingScreen();
+            }, { onlyOnce: true });
+        }
+
+        function listenToGameUpdates(roomCode) {
+            const gameRef = ref(database, `games/${roomCode}`);
+            
+            onValue(gameRef, (snapshot) => {
+                const data = snapshot.val();
+                if (!data) return;
+                
+                // Sync settings from host
+                if (data.settings) {
+                    gameState.settings = data.settings;
+                }
+                
+                // Update player status display
+                updatePlayerStatus(data.players);
+                
+                // Check if both players have joined
+                const playerCount = Object.keys(data.players || {}).length;
+                if (playerCount === 2) {
+                    document.getElementById('roleSelection').classList.remove('hidden');
+                }
+                
+                // Sync game state
+                if (data.gameData) {
+                    syncGameState(data.gameData);
+                }
+            });
+        }
+
+        function syncGameState(remoteGameData) {
+            // Update local game state from Firebase
+            if (remoteGameData.secretWord && gameState.playerRole === 'guesser') {
+                enableGuessingForDemo();
+            }
+            
+            // Sync guesses
+            if (remoteGameData.guesses && remoteGameData.guesses.length > gameState.gameData.guesses.length) {
+                remoteGameData.guesses.forEach((guess, index) => {
+                    if (index >= gameState.gameData.guesses.length) {
+                        addGuessToHistory(guess.word, guess.feedback);
+                    }
+                });
+                gameState.gameData.guesses = remoteGameData.guesses;
+            }
+            
+            // Check for game completion
+            if (remoteGameData.isComplete && !gameState.gameData.isComplete) {
+                const lastGuess = remoteGameData.guesses[remoteGameData.guesses.length - 1];
+                gameComplete(lastGuess.word);
             }
         }
 
-        function playWithComputer() {
-            // Reset and set up computer mode
-            resetGame();
-            
-            // Set a random word for the computer
-            const randomIndex = Math.floor(Math.random() * validWords.length);
-            gameState.secretWord = validWords[randomIndex];
-            gameState.mode = 'guesser';
-            gameState.isComputerMode = true;
-            
-            console.log('Computer selected word:', gameState.secretWord); // For debugging
-            
-            // Update UI
-            document.getElementById('guesserView').classList.remove('hidden');
-            document.getElementById('setterView').classList.add('hidden');
-            document.getElementById('guessingArea').classList.remove('hidden');
-            document.getElementById('waitingForWord').classList.add('hidden');
-            document.getElementById('computerModeMessage').classList.remove('hidden');
+        function showWaitingScreen() {
+            document.getElementById('setupScreen').classList.add('hidden');
+            document.getElementById('waitingScreen').classList.remove('hidden');
+            document.getElementById('displayRoomCode').textContent = gameState.roomCode;
+            updatePlayerStatus();
         }
 
-        function setWord() {
-            const input = document.getElementById('secretWord');
-            const word = input.value.toUpperCase();
+        function updatePlayerStatus(players) {
+            if (!players) return;
+            
+            const playerIds = Object.keys(players);
+            const player1Status = document.getElementById('player1Status');
+            const player2Status = document.getElementById('player2Status');
+            const player1Card = document.getElementById('player1Card');
+            const player2Card = document.getElementById('player2Card');
+
+            // Reset cards
+            player1Card.classList.remove('active');
+            player2Card.classList.remove('active');
+
+            if (playerIds.length >= 1) {
+                player1Status.textContent = 'Connected';
+                if (playerIds[0] === gameState.playerId) {
+                    player1Card.classList.add('active');
+                    player1Status.textContent = 'You';
+                }
+            }
+
+            if (playerIds.length >= 2) {
+                player2Status.textContent = 'Connected';
+                if (playerIds[1] === gameState.playerId) {
+                    player2Card.classList.add('active');
+                    player2Status.textContent = 'You';
+                }
+            } else {
+                player2Status.textContent = 'Waiting...';
+            }
+        }
+
+        function selectRole(role) {
+            gameState.playerRole = role;
+            
+            // Update role in Firebase
+            const playerRef = ref(database, `games/${gameState.roomCode}/players/${gameState.playerId}/role`);
+            set(playerRef, role);
+            
+            // Hide waiting screen and show game
+            document.getElementById('waitingScreen').classList.add('hidden');
+            document.getElementById('gameScreen').classList.remove('hidden');
+            
+            if (role === 'setter') {
+                document.getElementById('setterInterface').classList.remove('hidden');
+                document.getElementById('turnIndicator').textContent = 'Your turn: Set a secret word';
+            } else {
+                document.getElementById('guesserInterface').classList.remove('hidden');
+                document.getElementById('turnIndicator').textContent = 'Waiting for opponent to set word...';
+                document.getElementById('guesserWaiting').classList.remove('hidden');
+            }
+        }
+
+        function setSecretWord() {
+            const input = document.getElementById('secretWordInput');
+            const word = input.value.toUpperCase().trim();
             const errorDiv = document.getElementById('setterError');
             
-            // Validate word
             if (word.length !== 4) {
-                errorDiv.textContent = 'Word must be exactly 4 letters long';
+                errorDiv.textContent = 'Word must be exactly 4 letters';
                 return;
             }
             
-            if (!validWords.includes(word)) {
+            // Only validate if setting is enabled
+            if (gameState.settings.validateWords && !validWords.includes(word)) {
                 errorDiv.textContent = 'Please enter a valid English word from the word list';
                 return;
             }
-            
-            // Set the word
-            gameState.secretWord = word;
+
+            gameState.gameData.secretWord = word;
             errorDiv.textContent = '';
+            
+            // Save to Firebase
+            const wordRef = ref(database, `games/${gameState.roomCode}/gameData/secretWord`);
+            set(wordRef, word);
             
             // Update UI
             document.getElementById('displaySecretWord').textContent = word;
-            document.getElementById('wordSetterSection').classList.add('hidden');
-            document.getElementById('waitingForGuesses').classList.remove('hidden');
-            
-            // Clear input
-            input.value = '';
+            document.getElementById('secretWordInput').style.display = 'none';
+            document.querySelector('#setterInterface .btn').style.display = 'none';
+            document.getElementById('setterWaiting').classList.remove('hidden');
+            document.getElementById('turnIndicator').textContent = 'Opponent is guessing...';
+        }
+
+        function enableGuessingForDemo() {
+            // This simulates the other player receiving the word
+            document.getElementById('guesserWaiting').classList.add('hidden');
+            document.getElementById('guessingArea').classList.remove('hidden');
+            document.getElementById('turnIndicator').textContent = 'Your turn: Make a guess!';
         }
 
         function makeGuess() {
-            if (gameState.isGameOver) return;
-            
             const input = document.getElementById('guessInput');
-            const guess = input.value.toUpperCase();
+            const guess = input.value.toUpperCase().trim();
             const errorDiv = document.getElementById('guessError');
             
-            // Validate guess
             if (guess.length !== 4) {
-                errorDiv.textContent = 'Guess must be exactly 4 letters long';
+                errorDiv.textContent = 'Guess must be exactly 4 letters';
                 return;
             }
             
-            if (!validWords.includes(guess)) {
+            // Only validate if setting is enabled
+            if (gameState.settings.validateWords && !validWords.includes(guess)) {
                 errorDiv.textContent = 'Please enter a valid English word from the word list';
                 return;
             }
+
+            const feedback = calculateFeedback(guess, gameState.gameData.secretWord);
             
-            // Clear error
-            errorDiv.textContent = '';
+            // Add to local state
+            const guessData = { word: guess, feedback: feedback, timestamp: Date.now() };
+            gameState.gameData.guesses.push(guessData);
             
-            // Get the target word (use actual secret word if set, otherwise generate random for demo)
-            let targetWord = gameState.secretWord;
-            if (!targetWord && !gameState.isComputerMode) {
-                // For demo when playing as guesser without setter - pick random word
-                const randomIndex = Math.floor(Math.random() * validWords.length);
-                targetWord = validWords[randomIndex];
-                gameState.secretWord = targetWord;
-            }
+            // Save to Firebase
+            const guessesRef = ref(database, `games/${gameState.roomCode}/gameData/guesses`);
+            set(guessesRef, gameState.gameData.guesses);
             
-            // Calculate feedback
-            const feedback = calculateFeedback(guess, targetWord);
-            
-            // Add to guess history
-            gameState.guesses.push({ word: guess, feedback: feedback });
-            updateGuessHistory(guess, feedback);
+            // Update UI
+            addGuessToHistory(guess, feedback);
             
             // Check for win
-            if (guess === targetWord) {
-                gameState.isGameOver = true;
-                document.getElementById('foundWord').textContent = targetWord;
-                document.getElementById('successMessage').classList.remove('hidden');
-                document.getElementById('totalGuesses').textContent = gameState.guesses.length;
-                document.getElementById('guessingArea').classList.add('hidden');
+            if (guess === gameState.gameData.secretWord) {
+                const completeRef = ref(database, `games/${gameState.roomCode}/gameData/isComplete`);
+                set(completeRef, true);
+                gameComplete(guess);
             }
             
-            // Clear input
+            errorDiv.textContent = '';
             input.value = '';
             input.focus();
         }
@@ -920,7 +686,7 @@
             const used = new Array(4).fill(false);
             const matched = new Array(4).fill(false);
             
-            // Check for correct positions
+            // Check correct positions
             for (let i = 0; i < 4; i++) {
                 if (guessArray[i] === targetArray[i]) {
                     correctPosition++;
@@ -929,7 +695,7 @@
                 }
             }
             
-            // Check for wrong positions
+            // Check wrong positions
             for (let i = 0; i < 4; i++) {
                 if (!matched[i]) {
                     for (let j = 0; j < 4; j++) {
@@ -942,7 +708,6 @@
                 }
             }
             
-            // Format feedback
             let feedback = '';
             if (correctPosition > 0) feedback += `${correctPosition}c`;
             if (wrongPosition > 0) {
@@ -954,151 +719,94 @@
             return feedback;
         }
 
-        function updateGuessHistory(guess, feedback) {
-            const historyDiv = document.getElementById('guesserGuessHistory');
+        function addGuessToHistory(guess, feedback) {
+            const historyList = document.getElementById('guessHistoryList');
             const guessItem = document.createElement('div');
             guessItem.className = 'guess-item';
             guessItem.innerHTML = `
                 <span class="guess-word">${guess}</span>
                 <span class="feedback">${feedback}</span>
             `;
-            historyDiv.appendChild(guessItem);
-            
-            // Also update setter's view if in setter mode
-            if (gameState.mode === 'setter') {
-                const setterHistoryDiv = document.getElementById('setterGuessHistory');
-                const setterGuessItem = guessItem.cloneNode(true);
-                setterHistoryDiv.appendChild(setterGuessItem);
-            }
+            historyList.appendChild(guessItem);
         }
 
-        // Feedback Modal Functions
-        function openFeedback() {
-            // Option 1: Direct to Google Form (replace with your actual form URL)
-            const googleFormUrl = "https://forms.gle/vcCBWeBy7hJxbEAL9";
-            window.open(googleFormUrl, '_blank');
+        function gameComplete(winningWord) {
+            gameState.gameData.isComplete = true;
             
-            // Option 2: Show modal (current implementation)
-            // document.getElementById('feedbackModal').classList.remove('hidden');
+            // Hide game interfaces
+            document.getElementById('setterInterface').classList.add('hidden');
+            document.getElementById('guesserInterface').classList.add('hidden');
             
-            // Capture current game data for context
-            feedbackData.gameData = {
-                mode: gameState.mode,
-                guesses: gameState.guesses.length,
-                completed: gameState.isGameOver,
-                computerMode: gameState.isComputerMode
+            // Show completion message
+            document.getElementById('finalWord').textContent = winningWord;
+            document.getElementById('totalGuesses').textContent = gameState.gameData.guesses.length;
+            document.getElementById('gameComplete').classList.remove('hidden');
+            document.getElementById('turnIndicator').textContent = '🎉 Game Complete!';
+        }
+
+        function playAgain() {
+            // Reset game state for another round
+            gameState.gameData = { secretWord: null, guesses: [], isComplete: false };
+            
+            // Reset UI
+            document.getElementById('gameComplete').classList.add('hidden');
+            document.getElementById('setterInterface').classList.add('hidden');
+            document.getElementById('guesserInterface').classList.add('hidden');
+            document.getElementById('setterWaiting').classList.add('hidden');
+            document.getElementById('guessingArea').classList.add('hidden');
+            document.getElementById('guesserWaiting').classList.remove('hidden');
+            document.getElementById('guessHistoryList').innerHTML = '';
+            document.getElementById('secretWordInput').value = '';
+            document.getElementById('secretWordInput').style.display = 'block';
+            document.querySelector('#setterInterface .btn').style.display = 'inline-block';
+            
+            // Show role selection again
+            document.getElementById('gameScreen').classList.add('hidden');
+            document.getElementById('waitingScreen').classList.remove('hidden');
+            document.getElementById('roleSelection').classList.remove('hidden');
+        }
+
+        function newGame() {
+            // Reset everything and go back to setup
+            gameState = {
+                roomCode: null,
+                playerId: null,
+                playerRole: null,
+                isHost: false,
+                gameData: { secretWord: null, guesses: [], isComplete: false },
+                connected: true
             };
+            
+            document.getElementById('gameScreen').classList.add('hidden');
+            document.getElementById('waitingScreen').classList.add('hidden');
+            document.getElementById('setupScreen').classList.remove('hidden');
+            document.getElementById('joinRoomInput').value = '';
         }
 
-        function closeFeedback() {
-            document.getElementById('feedbackModal').classList.add('hidden');
-            
-            // Reset feedback form
-            document.getElementById('feedbackSuccess').classList.add('hidden');
-            document.querySelector('.feedback-form').classList.remove('hidden');
-            document.getElementById('feedbackText').value = '';
-            document.getElementById('feedbackName').value = '';
-            document.getElementById('feedbackCategory').value = 'general';
-            
-            // Reset rating stars
-            document.querySelectorAll('.star').forEach(star => {
-                star.classList.remove('active');
-            });
-            feedbackData.rating = 0;
-        }
-
-        function submitFeedback() {
-            const name = document.getElementById('feedbackName').value;
-            const text = document.getElementById('feedbackText').value;
-            const category = document.getElementById('feedbackCategory').value;
-            
-            if (!text.trim()) {
-                alert('Please enter your feedback before submitting.');
-                return;
-            }
-            
-            // Collect feedback data
-            feedbackData.name = name;
-            feedbackData.feedback = text;
-            feedbackData.category = category;
-            feedbackData.timestamp = new Date().toISOString();
-            
-            // In a real application, you would send this to a server
-            // For now, we'll store it locally and show success message
-            console.log('Feedback submitted:', feedbackData);
-            
-            // Store in localStorage for demonstration
-            const existingFeedback = JSON.parse(localStorage.getItem('wordCodeFeedback') || '[]');
-            existingFeedback.push(feedbackData);
-            localStorage.setItem('wordCodeFeedback', JSON.stringify(existingFeedback));
-            
-            // Show success message
-            document.querySelector('.feedback-form').classList.add('hidden');
-            document.getElementById('feedbackSuccess').classList.remove('hidden');
-        }
-
-        // Rating stars functionality
-        document.querySelectorAll('.star').forEach(star => {
-            star.addEventListener('click', function() {
-                const rating = parseInt(this.dataset.rating);
-                feedbackData.rating = rating;
-                
-                // Update star display
-                document.querySelectorAll('.star').forEach((s, index) => {
-                    if (index < rating) {
-                        s.classList.add('active');
-                    } else {
-                        s.classList.remove('active');
-                    }
-                });
-            });
-            
-            star.addEventListener('mouseover', function() {
-                const rating = parseInt(this.dataset.rating);
-                document.querySelectorAll('.star').forEach((s, index) => {
-                    if (index < rating) {
-                        s.style.color = '#ffc107';
-                    } else {
-                        s.style.color = '#ddd';
-                    }
-                });
-            });
-            
-            star.addEventListener('mouseout', function() {
-                document.querySelectorAll('.star').forEach((s, index) => {
-                    if (index < feedbackData.rating) {
-                        s.style.color = '#ffc107';
-                    } else {
-                        s.style.color = '#ddd';
-                    }
-                });
-            });
+        // Enable Enter key shortcuts
+        document.getElementById('joinRoomInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') joinGame();
         });
 
-        // Allow Enter key to submit
-        document.getElementById('secretWord').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') setWord();
+        document.getElementById('secretWordInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') setSecretWord();
         });
 
         document.getElementById('guessInput').addEventListener('keypress', function(e) {
             if (e.key === 'Enter') makeGuess();
         });
 
-        // Close modal when clicking outside
-        document.getElementById('feedbackModal').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeFeedback();
+        // Simulate connection status
+        setInterval(() => {
+            const statusEl = document.querySelector('.connection-status');
+            if (gameState.connected) {
+                statusEl.className = 'connection-status connected';
+                statusEl.textContent = '🟢 Connected';
+            } else {
+                statusEl.className = 'connection-status disconnected';
+                statusEl.textContent = '🔴 Disconnected';
             }
-        });
-
-        // Add keyboard shortcuts info
-        document.addEventListener('DOMContentLoaded', function() {
-            // Add tooltips for better UX
-            const inputs = document.querySelectorAll('input');
-            inputs.forEach(input => {
-                input.setAttribute('title', 'Press Enter to submit');
-            });
-        });
+        }, 1000);
     </script>
 </body>
 </html>
