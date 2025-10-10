@@ -73,6 +73,14 @@
             background: #5a3d7a;
         }
 
+        .btn.computer {
+            background: #28a745;
+        }
+
+        .btn.computer:hover {
+            background: #218838;
+        }
+
         .room-code {
             font-size: 2em;
             font-weight: bold;
@@ -152,6 +160,11 @@
             letter-spacing: 2px;
         }
 
+        .word-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
         .guess-history {
             margin-top: 20px;
         }
@@ -201,6 +214,12 @@
             font-size: 1.2em;
         }
 
+        .error-message {
+            color: #f44336;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
         .connection-status {
             position: fixed;
             top: 20px;
@@ -219,6 +238,14 @@
         .disconnected {
             background: #f44336;
             color: white;
+        }
+
+        .settings-box {
+            background: #f0f4ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: left;
         }
 
         @media (max-width: 768px) {
@@ -240,7 +267,7 @@
     <div class="connection-status connected">🟢 Connected</div>
     
     <div class="container">
-        <h1>🎯 WordCode Multiplayer</h1>
+        <h1>🎯 WordCode</h1>
         
         <!-- Initial Setup Screen -->
         <div id="setupScreen" class="game-setup">
@@ -248,22 +275,24 @@
                 <h2>Start a New Game</h2>
                 
                 <!-- Game Settings -->
-                <div style="background: #f0f4ff; padding: 20px; border-radius: 10px; margin-bottom: 20px; text-align: left;">
+                <div class="settings-box">
                     <h3 style="margin-bottom: 15px; font-size: 1.1em;">Game Settings</h3>
                     <label style="display: block; margin-bottom: 10px; cursor: pointer;">
-                        <input type="checkbox" id="validateWords" checked style="margin-right: 8px;">
+                        <input type="checkbox" id="validateWords" style="margin-right: 8px;">
                         <strong>Validate words</strong> - Only allow real English words
                     </label>
                     <p style="font-size: 14px; color: #666; margin-left: 28px;">
-                        Turn off for more flexibility (slang, names, etc.)
+                        Default: OFF - Play with any 4-letter combination
                     </p>
                 </div>
                 
-                <button class="btn" onclick="createGame()">Create Game Room</button>
+                <button class="btn" id="createGameBtn">Create Game Room</button>
                 <p style="margin: 20px 0; color: #666;">OR</p>
                 <input type="text" id="joinRoomInput" class="room-input" placeholder="ROOM-CODE" maxlength="8">
                 <br>
-                <button class="btn secondary" onclick="joinGame()">Join Game Room</button>
+                <button class="btn secondary" id="joinGameBtn">Join Game Room</button>
+                <p style="margin: 20px 0; color: #666;">OR</p>
+                <button class="btn computer" id="playComputerBtn">🤖 Play vs Computer</button>
             </div>
         </div>
 
@@ -287,8 +316,8 @@
                 
                 <div id="roleSelection" class="hidden">
                     <h3>Choose Your Role</h3>
-                    <button class="btn" onclick="selectRole('setter')">Word Setter</button>
-                    <button class="btn" onclick="selectRole('guesser')">Guesser</button>
+                    <button class="btn" id="setterRoleBtn">Word Setter</button>
+                    <button class="btn" id="guesserRoleBtn">Guesser</button>
                 </div>
             </div>
         </div>
@@ -304,8 +333,8 @@
                 <h3>Set Your Secret Word</h3>
                 <p>Enter a 4-letter word for your opponent to guess:</p>
                 <input type="text" id="secretWordInput" class="word-input" maxlength="4" placeholder="TYPE">
-                <button class="btn" onclick="setSecretWord()">Set Word</button>
-                <div id="setterError" style="color: red; margin-top: 10px;"></div>
+                <button class="btn" id="setWordBtn">Set Word</button>
+                <div id="setterError" class="error-message"></div>
                 
                 <div id="setterWaiting" class="hidden">
                     <div class="status-message">
@@ -325,9 +354,9 @@
                     <h3>Make Your Guess</h3>
                     <div style="display: flex; gap: 10px; margin-bottom: 20px;">
                         <input type="text" id="guessInput" class="word-input" maxlength="4" placeholder="GUESS" style="flex: 1;">
-                        <button class="btn" onclick="makeGuess()">Guess</button>
+                        <button class="btn" id="makeGuessBtn">Guess</button>
                     </div>
-                    <div id="guessError" style="color: red; margin-bottom: 10px;"></div>
+                    <div id="guessError" class="error-message"></div>
                 </div>
 
                 <div class="guess-history">
@@ -342,18 +371,22 @@
                 <br>The word was: <span id="finalWord"></span>
                 <br>Total guesses: <span id="totalGuesses"></span>
                 <br><br>
-                <button class="btn" onclick="playAgain()">Play Again</button>
-                <button class="btn secondary" onclick="newGame()">New Game</button>
+                <button class="btn" id="playAgainBtn">Play Again</button>
+                <button class="btn secondary" id="newGameBtn">New Game</button>
             </div>
         </div>
     </div>
 
     <script type="module">
-        // Firebase imports (from CDN - works with GitHub Pages)
+        // ============================================
+        // CHANGE 1: Firebase imports from CDN
+        // ============================================
         import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js';
-        import { getDatabase, ref, set, onValue, push, update, onDisconnect } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js';
+        import { getDatabase, ref, set, onValue } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js';
 
-        // Firebase configuration
+        // ============================================
+        // CHANGE 2: Your actual Firebase configuration
+        // ============================================
         const firebaseConfig = {
             apiKey: "AIzaSyBGRB3L-EVw1SpdZ4AsQhlu6KeYpe5jjFo",
             authDomain: "wordcode-ba34e.firebaseapp.com",
@@ -365,15 +398,54 @@
             measurementId: "G-LFK84GH9DS"
         };
 
-        // Initialize Firebase
         const app = initializeApp(firebaseConfig);
         const database = getDatabase(app);
 
-        // Valid words list (subset for demo)
+        // Valid words list
         const validWords = [
             "ABLE", "BACK", "CAGE", "DARK", "EACH", "FACE", "GAME", "HAND", "IDEA", "JOKE",
             "KEEP", "LAST", "MAKE", "NAME", "OVER", "PAGE", "QUIT", "RACE", "SAME", "TAKE",
-            "BEST", "TEST", "REST", "NEST", "WEST", "PEST", "FEST", "ZEST", "BLUE", "TRUE"
+            "UNIT", "VERY", "WALK", "YEAR", "ZERO", "BEAR", "CARE", "DEAR", "FEAR", "GEAR",
+            "HEAR", "NEAR", "WEAR", "TEAR", "REAL", "MEAL", "DEAL", "HEAL", "SEAL", "TEAM",
+            "BEAM", "LEAN", "MEAN", "BEAN", "SEEN", "TEEN", "BEEN", "DEEP", "WEEK", "SEEK",
+            "PEEK", "FEEL", "REEL", "PEEL", "HEEL", "TREE", "FREE", "KNEE", "FEED", "NEED",
+            "SEED", "WEED", "DEED", "REED", "BEER", "DEER", "PEER", "SEER", "DOOR", "POOR",
+            "MOON", "SOON", "NOON", "ROOM", "BOOM", "ZOOM", "COOL", "POOL", "TOOL", "FOOL",
+            "WOOL", "BOOK", "LOOK", "TOOK", "COOK", "HOOK", "GOOD", "FOOD", "WOOD", "MOOD",
+            "HOOD", "BOOT", "ROOT", "FOOT", "SHOT", "SPOT", "PLOT", "SLOT", "KNOT", "CLOT",
+            "BOAT", "COAT", "GOAT", "SOAP", "ROAD", "LOAD", "TOAD", "BOLD", "COLD", "FOLD",
+            "GOLD", "HOLD", "MOLD", "SOLD", "TOLD", "CARD", "HARD", "YARD", "WARD", "BIRD",
+            "WORD", "LORD", "CORD", "FORD", "PARK", "MARK", "BARK", "LARK", "FARM", "HARM",
+            "WARM", "CALM", "PALM", "BALL", "CALL", "FALL", "HALL", "MALL", "TALL", "WALL",
+            "TALK", "SALT", "HALT", "BALD", "WILD", "MILD", "WIND", "FIND", "BIND", "KIND",
+            "MIND", "FINE", "LINE", "MINE", "NINE", "PINE", "VINE", "WINE", "DINE", "SINE",
+            "FIRE", "HIRE", "TIRE", "WIRE", "DIRE", "SIRE", "LIFE", "WIFE", "SAFE", "CAFE",
+            "LAKE", "WAKE", "CAKE", "BAKE", "FAKE", "RAKE", "LIKE", "BIKE", "HIKE", "MIKE",
+            "PIKE", "JOKE", "POKE", "COKE", "HOPE", "ROPE", "POPE", "COPE", "MOPE", "BONE",
+            "CONE", "DONE", "GONE", "LONE", "NONE", "TONE", "ZONE", "HOME", "COME", "DOME",
+            "SOME", "TOME", "ROME", "FAME", "TAME", "CAME", "TIME", "LIME", "MIME", "DIME",
+            "BLUE", "CLUE", "GLUE", "TRUE", "CREW", "GREW", "BREW", "DREW", "FLEW", "KNEW",
+            "BLEW", "CHEW", "STEW", "VIEW", "SHOW", "KNOW", "GROW", "SLOW", "BLOW", "FLOW",
+            "GLOW", "PLOW", "SNOW", "CROW", "BROW", "BOWL", "FOWL", "HOWL", "COWL", "JOWL",
+            "DOWN", "TOWN", "GOWN", "DAWN", "FAWN", "LAWN", "PAWN", "YAWN", "PLAY", "CLAY",
+            "GRAY", "PRAY", "STAY", "AWAY", "SWAY", "DAYS", "WAYS", "SAYS", "PAYS", "LAYS",
+            "RAYS", "BAYS", "KEYS", "TOYS", "BOYS", "JOYS", "BUYS", "GUYS", "PLUS", "THUS",
+            "JUST", "MUST", "DUST", "RUST", "BUST", "GUST", "LUST", "BEST", "TEST", "REST",
+            "NEST", "WEST", "PEST", "FEST", "ZEST", "PAST", "FAST", "CAST", "VAST", "MAST",
+            "EAST", "FIST", "LIST", "MIST", "COST", "HOST", "LOST", "MOST", "POST", "NICE",
+            "RICE", "DICE", "VICE", "MICE", "ONCE", "CENT", "SENT", "WENT", "BENT", "RENT",
+            "TENT", "VENT", "DENT", "LENT", "MINT", "HINT", "TINT", "PINT", "LINT", "WANT",
+            "HUNT", "FONT", "BOTH", "MOTH", "OATH", "PATH", "BATH", "MATH", "WITH", "MYTH",
+            "RICH", "SUCH", "MUCH", "CHIP", "SHIP", "TRIP", "GRIP", "SLIP", "FLIP", "CLIP",
+            "WHIP", "SKIP", "DRIP", "SHOP", "CHOP", "DROP", "STOP", "CROP", "PROP", "FLOP",
+            "SLOP", "SNAP", "TRAP", "WRAP", "CLAP", "FLAP", "SLAP", "SWAP", "CHAP", "HEAP",
+            "LEAP", "REAP", "STEP", "PREP", "SEEP", "WEEP", "BEEP", "PEEP", "JEEP", "HILL",
+            "KILL", "MILL", "PILL", "WILL", "FILL", "BILL", "TILL", "FULL", "PULL", "BULL",
+            "DULL", "HULL", "SELL", "TELL", "BELL", "CELL", "DELL", "FELL", "HELL", "WELL",
+            "YELL", "ROLL", "POLL", "TOLL", "DOLL", "HAIL", "JAIL", "MAIL", "NAIL", "PAIL",
+            "RAIL", "SAIL", "TAIL", "WAIL", "FAIL", "BAIL", "MALE", "PALE", "SALE", "TALE",
+            "VALE", "BALE", "DALE", "GALE", "HALE", "KALE", "HOLE", "POLE", "ROLE", "SOLE",
+            "MOLE", "VOLE", "TILE", "PILE", "FILE", "MILE", "BILE", "VILE", "RILE", "WILE"
         ];
 
         // Game state
@@ -382,6 +454,7 @@
             playerId: null,
             playerRole: null,
             isHost: false,
+            isComputerMode: false,
             gameData: {
                 secretWord: null,
                 guesses: [],
@@ -389,13 +462,10 @@
                 winner: null
             },
             settings: {
-                validateWords: true  // Can be toggled by host
+                validateWords: false
             },
             connected: true
         };
-
-        // Simulate multiplayer functionality (in real app, use Firebase/Socket.io)
-        // Note: In production, remove mockGameRooms - Firebase handles everything
 
         function generateRoomCode() {
             const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
@@ -416,7 +486,6 @@
             gameState.isHost = true;
             gameState.settings.validateWords = validateWords;
             
-            // Create game room in Firebase
             const gameRef = ref(database, `games/${roomCode}`);
             set(gameRef, {
                 players: {
@@ -438,9 +507,7 @@
                 status: 'waiting'
             });
 
-            // Listen for changes to this game
             listenToGameUpdates(roomCode);
-            
             showWaitingScreen();
         }
 
@@ -458,7 +525,6 @@
             gameState.playerId = playerId;
             gameState.isHost = false;
 
-            // Check if room exists and join
             const gameRef = ref(database, `games/${roomCode}`);
             onValue(gameRef, (snapshot) => {
                 const gameData = snapshot.val();
@@ -473,7 +539,6 @@
                     return;
                 }
                 
-                // Add player to game
                 const playerRef = ref(database, `games/${roomCode}/players/${playerId}`);
                 set(playerRef, {
                     role: null,
@@ -481,10 +546,36 @@
                     joinedAt: Date.now()
                 });
                 
-                // Listen for game updates
                 listenToGameUpdates(roomCode);
                 showWaitingScreen();
             }, { onlyOnce: true });
+        }
+
+        // ============================================
+        // CHANGE 3: Computer mode implementation
+        // ============================================
+        function playWithComputer() {
+            const roomCode = 'COMPUTER-' + generateRoomCode();
+            const playerId = 'player_' + Date.now();
+            
+            gameState.roomCode = roomCode;
+            gameState.playerId = playerId;
+            gameState.isHost = true;
+            gameState.isComputerMode = true;
+            gameState.playerRole = 'guesser';
+            gameState.settings.validateWords = true;
+            
+            const randomIndex = Math.floor(Math.random() * validWords.length);
+            gameState.gameData.secretWord = validWords[randomIndex];
+            
+            console.log('Computer selected word:', gameState.gameData.secretWord);
+            
+            document.getElementById('setupScreen').classList.add('hidden');
+            document.getElementById('gameScreen').classList.remove('hidden');
+            document.getElementById('guesserInterface').classList.remove('hidden');
+            document.getElementById('guesserWaiting').classList.add('hidden');
+            document.getElementById('guessingArea').classList.remove('hidden');
+            document.getElementById('turnIndicator').textContent = '🤖 Computer has selected a word. Start guessing!';
         }
 
         function listenToGameUpdates(roomCode) {
@@ -494,21 +585,17 @@
                 const data = snapshot.val();
                 if (!data) return;
                 
-                // Sync settings from host
                 if (data.settings) {
                     gameState.settings = data.settings;
                 }
                 
-                // Update player status display
                 updatePlayerStatus(data.players);
                 
-                // Check if both players have joined
                 const playerCount = Object.keys(data.players || {}).length;
                 if (playerCount === 2) {
                     document.getElementById('roleSelection').classList.remove('hidden');
                 }
                 
-                // Sync game state
                 if (data.gameData) {
                     syncGameState(data.gameData);
                 }
@@ -516,12 +603,10 @@
         }
 
         function syncGameState(remoteGameData) {
-            // Update local game state from Firebase
             if (remoteGameData.secretWord && gameState.playerRole === 'guesser') {
-                enableGuessingForDemo();
+                enableGuessingInterface();
             }
             
-            // Sync guesses
             if (remoteGameData.guesses && remoteGameData.guesses.length > gameState.gameData.guesses.length) {
                 remoteGameData.guesses.forEach((guess, index) => {
                     if (index >= gameState.gameData.guesses.length) {
@@ -531,18 +616,23 @@
                 gameState.gameData.guesses = remoteGameData.guesses;
             }
             
-            // Check for game completion
             if (remoteGameData.isComplete && !gameState.gameData.isComplete) {
                 const lastGuess = remoteGameData.guesses[remoteGameData.guesses.length - 1];
                 gameComplete(lastGuess.word);
             }
         }
 
+        function enableGuessingInterface() {
+            document.getElementById('guesserWaiting').classList.add('hidden');
+            document.getElementById('guessingArea').classList.remove('hidden');
+            document.getElementById('turnIndicator').textContent = 'Your turn: Make a guess!';
+        }
+
         function showWaitingScreen() {
             document.getElementById('setupScreen').classList.add('hidden');
             document.getElementById('waitingScreen').classList.remove('hidden');
             document.getElementById('displayRoomCode').textContent = gameState.roomCode;
-            updatePlayerStatus();
+            updatePlayerStatus({});
         }
 
         function updatePlayerStatus(players) {
@@ -554,7 +644,6 @@
             const player1Card = document.getElementById('player1Card');
             const player2Card = document.getElementById('player2Card');
 
-            // Reset cards
             player1Card.classList.remove('active');
             player2Card.classList.remove('active');
 
@@ -580,11 +669,9 @@
         function selectRole(role) {
             gameState.playerRole = role;
             
-            // Update role in Firebase
             const playerRef = ref(database, `games/${gameState.roomCode}/players/${gameState.playerId}/role`);
             set(playerRef, role);
             
-            // Hide waiting screen and show game
             document.getElementById('waitingScreen').classList.add('hidden');
             document.getElementById('gameScreen').classList.remove('hidden');
             
@@ -608,7 +695,6 @@
                 return;
             }
             
-            // Only validate if setting is enabled
             if (gameState.settings.validateWords && !validWords.includes(word)) {
                 errorDiv.textContent = 'Please enter a valid English word from the word list';
                 return;
@@ -617,23 +703,14 @@
             gameState.gameData.secretWord = word;
             errorDiv.textContent = '';
             
-            // Save to Firebase
             const wordRef = ref(database, `games/${gameState.roomCode}/gameData/secretWord`);
             set(wordRef, word);
             
-            // Update UI
             document.getElementById('displaySecretWord').textContent = word;
             document.getElementById('secretWordInput').style.display = 'none';
-            document.querySelector('#setterInterface .btn').style.display = 'none';
+            document.getElementById('setWordBtn').style.display = 'none';
             document.getElementById('setterWaiting').classList.remove('hidden');
             document.getElementById('turnIndicator').textContent = 'Opponent is guessing...';
-        }
-
-        function enableGuessingForDemo() {
-            // This simulates the other player receiving the word
-            document.getElementById('guesserWaiting').classList.add('hidden');
-            document.getElementById('guessingArea').classList.remove('hidden');
-            document.getElementById('turnIndicator').textContent = 'Your turn: Make a guess!';
         }
 
         function makeGuess() {
@@ -646,7 +723,6 @@
                 return;
             }
             
-            // Only validate if setting is enabled
             if (gameState.settings.validateWords && !validWords.includes(guess)) {
                 errorDiv.textContent = 'Please enter a valid English word from the word list';
                 return;
@@ -654,21 +730,21 @@
 
             const feedback = calculateFeedback(guess, gameState.gameData.secretWord);
             
-            // Add to local state
             const guessData = { word: guess, feedback: feedback, timestamp: Date.now() };
             gameState.gameData.guesses.push(guessData);
             
-            // Save to Firebase
-            const guessesRef = ref(database, `games/${gameState.roomCode}/gameData/guesses`);
-            set(guessesRef, gameState.gameData.guesses);
+            if (!gameState.isComputerMode) {
+                const guessesRef = ref(database, `games/${gameState.roomCode}/gameData/guesses`);
+                set(guessesRef, gameState.gameData.guesses);
+            }
             
-            // Update UI
             addGuessToHistory(guess, feedback);
             
-            // Check for win
             if (guess === gameState.gameData.secretWord) {
-                const completeRef = ref(database, `games/${gameState.roomCode}/gameData/isComplete`);
-                set(completeRef, true);
+                if (!gameState.isComputerMode) {
+                    const completeRef = ref(database, `games/${gameState.roomCode}/gameData/isComplete`);
+                    set(completeRef, true);
+                }
                 gameComplete(guess);
             }
             
@@ -686,7 +762,6 @@
             const used = new Array(4).fill(false);
             const matched = new Array(4).fill(false);
             
-            // Check correct positions
             for (let i = 0; i < 4; i++) {
                 if (guessArray[i] === targetArray[i]) {
                     correctPosition++;
@@ -695,7 +770,6 @@
                 }
             }
             
-            // Check wrong positions
             for (let i = 0; i < 4; i++) {
                 if (!matched[i]) {
                     for (let j = 0; j < 4; j++) {
@@ -733,11 +807,9 @@
         function gameComplete(winningWord) {
             gameState.gameData.isComplete = true;
             
-            // Hide game interfaces
             document.getElementById('setterInterface').classList.add('hidden');
             document.getElementById('guesserInterface').classList.add('hidden');
             
-            // Show completion message
             document.getElementById('finalWord').textContent = winningWord;
             document.getElementById('totalGuesses').textContent = gameState.gameData.guesses.length;
             document.getElementById('gameComplete').classList.remove('hidden');
@@ -745,10 +817,8 @@
         }
 
         function playAgain() {
-            // Reset game state for another round
             gameState.gameData = { secretWord: null, guesses: [], isComplete: false };
             
-            // Reset UI
             document.getElementById('gameComplete').classList.add('hidden');
             document.getElementById('setterInterface').classList.add('hidden');
             document.getElementById('guesserInterface').classList.add('hidden');
@@ -758,22 +828,22 @@
             document.getElementById('guessHistoryList').innerHTML = '';
             document.getElementById('secretWordInput').value = '';
             document.getElementById('secretWordInput').style.display = 'block';
-            document.querySelector('#setterInterface .btn').style.display = 'inline-block';
+            document.getElementById('setWordBtn').style.display = 'inline-block';
             
-            // Show role selection again
             document.getElementById('gameScreen').classList.add('hidden');
             document.getElementById('waitingScreen').classList.remove('hidden');
             document.getElementById('roleSelection').classList.remove('hidden');
         }
 
         function newGame() {
-            // Reset everything and go back to setup
             gameState = {
                 roomCode: null,
                 playerId: null,
                 playerRole: null,
                 isHost: false,
+                isComputerMode: false,
                 gameData: { secretWord: null, guesses: [], isComplete: false },
+                settings: { validateWords: false },
                 connected: true
             };
             
@@ -781,7 +851,38 @@
             document.getElementById('waitingScreen').classList.add('hidden');
             document.getElementById('setupScreen').classList.remove('hidden');
             document.getElementById('joinRoomInput').value = '';
+            document.getElementById('gameComplete').classList.add('hidden');
+            document.getElementById('setterInterface').classList.add('hidden');
+            document.getElementById('guesserInterface').classList.add('hidden');
+            document.getElementById('guessHistoryList').innerHTML = '';
         }
+
+        // ============================================
+        // CHANGE 4: Attach functions to window object
+        // This makes them accessible from HTML onclick
+        // ============================================
+        window.createGame = createGame;
+        window.joinGame = joinGame;
+        window.playWithComputer = playWithComputer;
+        window.selectRole = selectRole;
+        window.setSecretWord = setSecretWord;
+        window.makeGuess = makeGuess;
+        window.playAgain = playAgain;
+        window.newGame = newGame;
+
+        // ============================================
+        // CHANGE 5: Event listeners instead of onclick
+        // Better practice than inline onclick handlers
+        // ============================================
+        document.getElementById('createGameBtn').addEventListener('click', createGame);
+        document.getElementById('joinGameBtn').addEventListener('click', joinGame);
+        document.getElementById('playComputerBtn').addEventListener('click', playWithComputer);
+        document.getElementById('setterRoleBtn').addEventListener('click', () => selectRole('setter'));
+        document.getElementById('guesserRoleBtn').addEventListener('click', () => selectRole('guesser'));
+        document.getElementById('setWordBtn').addEventListener('click', setSecretWord);
+        document.getElementById('makeGuessBtn').addEventListener('click', makeGuess);
+        document.getElementById('playAgainBtn').addEventListener('click', playAgain);
+        document.getElementById('newGameBtn').addEventListener('click', newGame);
 
         // Enable Enter key shortcuts
         document.getElementById('joinRoomInput').addEventListener('keypress', function(e) {
@@ -796,7 +897,7 @@
             if (e.key === 'Enter') makeGuess();
         });
 
-        // Simulate connection status
+        // Connection status indicator
         setInterval(() => {
             const statusEl = document.querySelector('.connection-status');
             if (gameState.connected) {
